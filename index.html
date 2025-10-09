@@ -716,15 +716,366 @@
             font-size: 14px;
             margin-top: 5px;
         }
+
+        /* Novos estilos adicionados */
+        #loadingScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        
+        #loadingLogo {
+            width: 400px;
+            height: 200px;
+            background: #333;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff5555;
+            font-family: 'Bungee', cursive;
+            font-size: 36px;
+            text-align: center;
+            border: 3px solid #ff5555;
+            border-radius: 10px;
+        }
+        
+        #loadingBarContainer {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        #loadingBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff5555, #ff0000);
+            transition: width 0.3s;
+        }
+        
+        #loadingText {
+            margin-top: 15px;
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+        }
+        
+        #gameLogo {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff5555;
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #ff5555;
+            border-radius: 5px;
+            z-index: 100;
+        }
+        
+        .bullet-trail {
+            position: absolute;
+            background: linear-gradient(to right, rgba(255, 255, 0, 0.8), rgba(255, 165, 0, 0));
+            z-index: 110;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+        
+        .muzzle-flash {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255, 255, 0, 0.9), rgba(255, 165, 0, 0));
+            border-radius: 50%;
+            z-index: 110;
+            pointer-events: none;
+            animation: flash 0.1s ease-out;
+        }
+        
+        @keyframes flash {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        
+        .blood-explosion {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.8) 0%, rgba(139, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: 105;
+            pointer-events: none;
+            animation: bloodExpand 0.5s ease-out forwards;
+        }
+        
+        @keyframes bloodExpand {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        
+        .blood-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ff0000;
+            border-radius: 50%;
+            z-index: 105;
+            pointer-events: none;
+        }
+        
+        .zombie-glow {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            z-index: 104;
+            pointer-events: none;
+            filter: blur(5px);
+        }
+        
+        .zombie-normal .zombie-glow { background: rgba(143, 187, 107, 0.3); }
+        .zombie-runner .zombie-glow { background: rgba(199, 143, 107, 0.3); }
+        .zombie-brute .zombie-glow { background: rgba(107, 143, 187, 0.3); }
+        .zombie-toxic .zombie-glow { background: rgba(143, 187, 143, 0.3); }
+        .zombie-tank .zombie-glow { background: rgba(255, 136, 0, 0.3); }
+        .zombie-fast .zombie-glow { background: rgba(170, 85, 255, 0.3); }
+        .zombie-spitter .zombie-glow { background: rgba(85, 170, 255, 0.3); }
+        .zombie-sniper .zombie-glow { background: rgba(85, 85, 255, 0.3); }
+        .zombie-boss .zombie-glow { 
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.5) 0%, rgba(139, 0, 0, 0) 70%);
+            width: 140px;
+            height: 140px;
+        }
+
+        /* Novos estilos para o mundo alienígena */
+        .alien-world-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(100, 0, 150, 0.3);
+            pointer-events: none;
+            z-index: 110;
+        }
+        
+        .portal {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 0, 255, 0.8) 0%, rgba(100, 0, 150, 0) 70%);
+            z-index: 120;
+            pointer-events: none;
+            animation: portalPulse 2s infinite alternate;
+        }
+        
+        @keyframes portalPulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        .moon-store {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(100, 0, 150, 0.95);
+            padding: 20px;
+            border: 3px solid #ff55ff;
+            border-radius: 10px;
+            z-index: 200;
+            display: none;
+            width: 720px;
+        }
+        
+        .moon-store h2 {
+            color: #ff55ff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        #moonCoins {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 14px;
+            color: #ff55ff;
+            text-shadow: 2px 2px 0 #000;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #ff55ff;
+            margin-top: 140px;
+        }
+        
+        .glowing-vomit {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.8) 0%, rgba(255, 0, 0, 0.4) 50%, rgba(255, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: 110;
+            pointer-events: none;
+            animation: glowPulse 1s infinite alternate;
+        }
+        
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 5px 5px rgba(255, 0, 0, 0.5); }
+            100% { box-shadow: 0 0 15px 10px rgba(255, 0, 0, 0.8); }
+        }
+        
+        .hard-vomit {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.4) 0%, rgba(255, 0, 0, 0.2) 50%, rgba(255, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: 110;
+            pointer-events: none;
+        }
+        
+        .sandstorm {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(210, 180, 140, 0.6) 0%, rgba(210, 180, 140, 0.2) 50%, rgba(210, 180, 140, 0) 70%);
+            border-radius: 50%;
+            z-index: 110;
+            pointer-events: none;
+            animation: sandstormMove 3s linear infinite;
+        }
+        
+        @keyframes sandstormMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+        
+        .enhanced-explosion {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            z-index: 110;
+            pointer-events: none;
+            animation: enhancedExplosion 0.8s ease-out forwards;
+        }
+        
+        @keyframes enhancedExplosion {
+            0% { 
+                transform: scale(0); 
+                background: radial-gradient(circle, rgba(255, 100, 0, 0.9) 0%, rgba(255, 50, 0, 0.7) 30%, rgba(255, 0, 0, 0) 70%);
+                box-shadow: 0 0 30px 20px rgba(255, 100, 0, 0.8);
+            }
+            50% { 
+                transform: scale(1.2); 
+                background: radial-gradient(circle, rgba(255, 150, 0, 0.8) 0%, rgba(255, 100, 0, 0.6) 40%, rgba(255, 50, 0, 0) 80%);
+                box-shadow: 0 0 50px 30px rgba(255, 150, 0, 0.7);
+            }
+            100% { 
+                transform: scale(1.5); 
+                background: radial-gradient(circle, rgba(255, 200, 0, 0.5) 0%, rgba(255, 150, 0, 0.3) 50%, rgba(255, 100, 0, 0) 90%);
+                box-shadow: 0 0 70px 40px rgba(255, 200, 0, 0.4);
+                opacity: 0;
+            }
+        }
+        
+        .shotgun-effect {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            background: radial-gradient(ellipse at center, rgba(255, 200, 0, 0.8) 0%, rgba(255, 150, 0, 0.6) 50%, rgba(255, 100, 0, 0) 100%);
+            z-index: 110;
+            pointer-events: none;
+            animation: shotgunBlast 0.2s ease-out forwards;
+        }
+        
+        @keyframes shotgunBlast {
+            0% { 
+                transform: scale(0.5) rotate(var(--angle)); 
+                opacity: 1;
+            }
+            100% { 
+                transform: scale(1.5) rotate(var(--angle)); 
+                opacity: 0;
+            }
+        }
+        
+        .crosshair {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 300;
+            transform: translate(-50%, -50%);
+        }
+        
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background: #ff5555;
+        }
+        
+        .crosshair::before {
+            width: 2px;
+            height: 20px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .crosshair::after {
+            width: 20px;
+            height: 2px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
     </style>
 </head>
 <body>
+    <!-- Tela de Loading -->
+    <div id="loadingScreen">
+        <div id="loadingLogo">
+            <!-- Substitua por sua imagem -->
+            ZOMBIE<br>SURVIVAL
+        </div>
+        <div id="loadingBarContainer">
+            <div id="loadingBar"></div>
+        </div>
+        <div id="loadingText">CARREGANDO...</div>
+    </div>
+    
     <canvas id="gameCanvas"></canvas>
+    
+   
+    <div id="gameLogo" style="display: none;">
+       
+        imagem/setec.jpg
+    </div>
     
     <div id="bloodOverlay"></div>
     <div id="healEffect"></div>
     <div id="poisonEffect" class="poison-effect"></div>
     <div id="nightOverlay" class="night-overlay" style="display: none;"></div>
+    <div id="alienWorldOverlay" class="alien-world-overlay" style="display: none;"></div>
     
     <div id="ui">
         <div>SAÚDE: <span id="health">100</span>%</div>
@@ -741,6 +1092,7 @@
     <div id="timeLeft">TEMPO: 15s</div>
     <div id="bossMessage">MATE-O PARA PROSSEGUIR</div>
     <div id="coins">MOEDAS: <span id="coinCount">0</span></div>
+    <div id="moonCoins" style="display: none;">MOEDAS ROSAS: <span id="moonCoinCount">0</span></div>
     
     <div id="inventory">
         <div class="inventory-slot active">🔪<div class="slot-ammo">-</div></div>
@@ -789,6 +1141,10 @@
                     <span>+10% Stamina</span>
                     <button id="buySpeed">🪙18 COMPRAR</button>
                 </div>
+                <div class="shop-item">
+                    <span>+2 Armazenamento</span>
+                    <button id="buyStorage">🪙150 COMPRAR</button>
+                </div>
             </div>
             <div class="shop-column potions">
                 <div class="shop-column-title">POÇÕES</div>
@@ -813,7 +1169,71 @@
         <button id="closeShop" style="width: 100%; margin-top: 15px;">FECHAR LOJA</button>
     </div>
     
-    <div id="startScreen">
+    <div id="moonStore" class="moon-store">
+        <h2>MOOOON STORE</h2>
+        <div class="shop-columns">
+            <div class="shop-column arsenal">
+                <div class="shop-column-title">ARSENAL</div>
+                <div class="shop-item">
+                    <span>Munição Pistola</span>
+                    <button id="buyMoonAmmo">🪙24 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>Munição Shotgun</span>
+                    <button id="buyMoonShotgunAmmo">🪙50 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>Kit Médico</span>
+                    <button id="buyMoonMedkit">🪙16 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>Granadas</span>
+                    <button id="buyMoonGrenades">🪙100 COMPRAR</button>
+                </div>
+            </div>
+            <div class="shop-column status">
+                <div class="shop-column-title">STATUS</div>
+                <div class="shop-item">
+                    <span>+10% Vida</span>
+                    <button id="buyMoonHealth">🪙40 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>+10% Dano</span>
+                    <button id="buyMoonDamage">🪙30 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>+10% Stamina</span>
+                    <button id="buyMoonSpeed">🪙36 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span>+2 Armazenamento</span>
+                    <button id="buyMoonStorage">🪙300 COMPRAR</button>
+                </div>
+            </div>
+            <div class="shop-column potions">
+                <div class="shop-column-title">POÇÕES</div>
+                <div class="shop-item">
+                    <span><div class="potion-icon potion-strength"></div> Poção de Força</span>
+                    <button id="buyMoonStrengthPotion">🪙240 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span><div class="potion-icon potion-luck"></div> Poção de Sorte</span>
+                    <button id="buyMoonLuckPotion">🪙400 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span><div class="potion-icon potion-ammo"></div> Poção de Munição Inf.</span>
+                    <button id="buyMoonAmmoPotion">🪙500 COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span><div class="potion-icon potion-cooldown"></div> Poção de Cooldown</span>
+                    <button id="buyMoonCooldownPotion">🪙300 COMPRAR</button>
+                </div>
+            </div>
+        </div>
+        <button id="closeMoonShop" style="width: 100%; margin-top: 15px;">FECHAR LOJA</button>
+    </div>
+    
+    <div id="startScreen" style="display: none;">
         <div class="start-screen-bg"></div>
         <div class="zombie-silhouette silhouette1"></div>
         <div class="zombie-silhouette silhouette2"></div>
@@ -867,7 +1287,10 @@
             itemSpawnChance: 0.05,
             itemSpawnInterval: 2000,
             baseZombiesPerNight: 5,
-            zombieIncreasePerDay: 4
+            zombieIncreasePerDay: 4,
+            alienWaveDuration: 20000, 
+            baseAliensPerWave: 4,      
+            alienIncreasePerWave: 3    
         };
         
         // Configurações de dificuldade
@@ -877,21 +1300,24 @@
                 itemDropMultiplier: 3,
                 zombieHealthMultiplier: 0.3,
                 zombieSpawnMultiplier: 0.2,
-                shopPriceMultiplier: 1
+                shopPriceMultiplier: 1,
+                vomitVisibility: 'glowing' 
             },
             normal: {
                 coinMultiplier: 1,
                 itemDropMultiplier: 1,
                 zombieHealthMultiplier: 1,
                 zombieSpawnMultiplier: 1,
-                shopPriceMultiplier: 1
+                shopPriceMultiplier: 1,
+                vomitVisibility: 'normal'  
             },
             hard: {
                 coinMultiplier: 0.7,
                 itemDropMultiplier: 0.5,
                 zombieHealthMultiplier: 2,
                 zombieSpawnMultiplier: 3.3,
-                shopPriceMultiplier: 2.2
+                shopPriceMultiplier: 2.2,
+                vomitVisibility: 'hard'     
             }
         };
         
@@ -900,139 +1326,552 @@
         canvas.width = config.width;
         canvas.height = config.height;
 
+        // Variáveis para os novos efeitos
+        const bulletTrails = [];
+        const muzzleFlashes = [];
+        const bloodExplosions = [];
+        const bloodParticles = [];
+        const zombieGlows = [];
+        const crosshair = document.createElement('div');  
+        crosshair.className = 'crosshair';               
+        document.body.appendChild(crosshair); 
+
         const gameState = {
-            player: null,
-            zombies: [],
-            bullets: [],
-            acidBullets: [],
-            bossProjectiles: [],
-            bossVomits: [],
-            grenades: [],
-            explosions: [],
-            obstacles: [],
-            items: [],
-            isNight: false,
-            day: 1,
-            gameTime: 0,
-            gameOver: false,
-            inventory: [
-                { type: 'knife', ammo: null, maxAmmo: null },
-                { type: 'pistol', ammo: 0, maxAmmo: 100 },
-                { type: 'shotgun', ammo: 0, maxAmmo: 25 },
-                { type: 'medkit', ammo: 0, maxAmmo: 10 },
-                { type: 'grenade', ammo: 0, maxAmmo: 5 },
-                { type: 'empty', ammo: null, maxAmmo: null } 
-            ],
-            selectedSlot: 0,
-            map: [],
-            bloodEffect: 0,
-            attackCooldown: 0,
-            knifeAngle: 0,
-            isAttacking: false,
-            coins: 0,
-            playerDamageMultiplier: 1,
-            playerDefenseMultiplier: 1,
-            zombiesToSpawn: 0,
-            zombiesSpawned: 0,
-            shopOpen: false,
-            itemSpawnTimer: 0,
-            bossSpawned: false,
-            bossAlive: false,
-            pistolCooldown: 0,
-            shotgunCooldown: 0,
-            laserRifleCooldown: 0,
-            medkitCooldown: 0,
-            grenadeCooldown: 0,
-            hasLaserRifle: false,
-            laserBeams: [], 
-            laserChargeEffects: [], 
-            sniperBullets: [],
-            activePotions: {
-                strength: { active: false, daysLeft: 0 },
-                luck: { active: false, daysLeft: 0 },
-                infiniteAmmo: { active: false, daysLeft: 0 },
-                cooldown: { active: false, daysLeft: 0 }
-            },
-            shopPrices: {
-                ammo: 12,
-                shotgunAmmo: 25,
-                medkit: 8,
-                grenades: 40,
-                health: 20,
-                damage: 15,
-                speed: 18,
-                strengthPotion: 120,
-                luckPotion: 200,
-                ammoPotion: 250,
-                cooldownPotion: 150
-            },
-            deathEffects: [],
-            bossVomitCharging: false,
-            bossVomitChargeTime: 0,
-            difficulty: 'normal',
-            stats: {
-                zombiesKilled: 0,
-                coinsSpent: 0,
-                ammoUsed: 0,
-                medkitsUsed: 0,
-                grenadesUsed: 0,
-                bossesKilled: 0
-            },
-            baseCooldowns: {
-                pistol: 30,
-                shotgun: 60,
-                medkit: 150,
-                grenade: 300,
-                laserRifle: 600
-            },
-            potionCooldowns: {
-                pistol: 18,
-                shotgun: 30,
-                medkit: 90,
-                grenade: 180,
-                laserRifle: 300
+    player: null,
+    zombies: [],
+    aliens: [],           // NOVO
+    bullets: [],
+    acidBullets: [],
+    bossProjectiles: [],
+    bossVomits: [],
+    grenades: [],
+    explosions: [],
+    obstacles: [],
+    items: [],
+    isNight: false,
+    day: 1,
+    gameTime: 0,
+    gameOver: false,
+    inventory: [
+        { type: 'knife', ammo: null, maxAmmo: null },
+        { type: 'pistol', ammo: 0, maxAmmo: 100 },
+        { type: 'shotgun', ammo: 0, maxAmmo: 25 },
+        { type: 'medkit', ammo: 0, maxAmmo: 10 },
+        { type: 'grenade', ammo: 0, maxAmmo: 5 },
+        { type: 'empty', ammo: null, maxAmmo: null } 
+    ],
+    selectedSlot: 0,
+    map: [],
+    bloodEffect: 0,
+    attackCooldown: 0,
+    knifeAngle: 0,
+    isAttacking: false,
+    coins: 0,
+    moonCoins: 0,         // NOVO
+    playerDamageMultiplier: 1,
+    playerDefenseMultiplier: 1,
+    zombiesToSpawn: 0,
+    zombiesSpawned: 0,
+    shopOpen: false,
+    moonShopOpen: false,  // NOVO
+    itemSpawnTimer: 0,
+    bossSpawned: false,
+    bossAlive: false,
+    pistolCooldown: 0,
+    shotgunCooldown: 0,
+    laserRifleCooldown: 0,
+    medkitCooldown: 0,
+    grenadeCooldown: 0,
+    hasLaserRifle: false,
+    laserBeams: [], 
+    laserChargeEffects: [], 
+    sniperBullets: [],
+    activePotions: {
+        strength: { active: false, daysLeft: 0 },
+        luck: { active: false, daysLeft: 0 },
+        infiniteAmmo: { active: false, daysLeft: 0 },
+        cooldown: { active: false, daysLeft: 0 }
+    },
+    shopPrices: {
+        ammo: 12,
+        shotgunAmmo: 25,
+        medkit: 8,
+        grenades: 50,
+        health: 20,
+        damage: 15,
+        speed: 18,
+        storage: 150,      // NOVO
+        strengthPotion: 120,
+        luckPotion: 200,
+        ammoPotion: 250,
+        cooldownPotion: 150
+    },
+    moonShopPrices: {      // NOVO
+        ammo: 24,
+        shotgunAmmo: 50,
+        medkit: 16,
+        grenades: 100,
+        health: 40,
+        damage: 30,
+        speed: 36,
+        storage: 300,
+        strengthPotion: 240,
+        luckPotion: 400,
+        ammoPotion: 500,
+        cooldownPotion: 300
+    },
+    deathEffects: [],
+    bossVomitCharging: false,
+    bossVomitChargeTime: 0,
+    difficulty: 'normal',
+    stats: {
+        zombiesKilled: 0,
+        coinsSpent: 0,
+        ammoUsed: 0,
+        medkitsUsed: 0,
+        grenadesUsed: 0,
+        bossesKilled: 0
+    },
+    baseCooldowns: {
+        pistol: 30,
+        shotgun: 60,
+        medkit: 150,
+        grenade: 300,
+        laserRifle: 600
+    },
+    potionCooldowns: {
+        pistol: 18,
+        shotgun: 30,
+        medkit: 90,
+        grenade: 180,
+        laserRifle: 300
+    },
+    inAlienWorld: false,   // NOVO
+    alienWave: 1,          // NOVO
+    aliensToSpawn: 0,      // NOVO
+    aliensSpawned: 0,      // NOVO
+    alienBossSpawned: false, // NOVO
+    alienBossAlive: false, // NOVO
+    portalSpawned: false,  // NOVO
+    portal: null,          // NOVO
+    sandstorms: []         // NOVO
+};
+
+        // Função para mostrar a tela de loading
+        function showLoadingScreen() {
+            document.getElementById('loadingScreen').style.display = 'flex';
+            
+            // Simular carregamento
+            let progress = 0;
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadingInterval);
+                    
+                    // Esconder tela de loading e mostrar menu principal
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.getElementById('startScreen').style.display = 'flex';
+                    }, 500);
+                }
+                loadingBar.style.width = `${progress}%`;
+            }, 200);
+        }
+
+        // Chamar a tela de loading ao carregar a página
+        window.addEventListener('load', showLoadingScreen);
+
+        // Funções para os novos efeitos visuais
+        function createBulletTrail(startX, startY, endX, endY, type) {
+            const trail = document.createElement('div');
+            trail.className = 'bullet-trail';
+            
+            const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+            const angle = Math.atan2(endY - startY, endX - startX);
+            
+            trail.style.width = `${length}px`;
+            trail.style.height = type === 'pistol' ? '2px' : '4px';
+            trail.style.left = `${startX}px`;
+            trail.style.top = `${startY}px`;
+            trail.style.transform = `rotate(${angle}rad)`;
+            trail.style.transformOrigin = '0 0';
+            
+            document.body.appendChild(trail);
+            bulletTrails.push(trail);
+            
+            setTimeout(() => {
+                if (trail.parentNode) {
+                    trail.parentNode.removeChild(trail);
+                }
+                const index = bulletTrails.indexOf(trail);
+                if (index !== -1) bulletTrails.splice(index, 1);
+            }, 100);
+        }
+
+        function createMuzzleFlash(x, y, angle, type) {
+            const flash = document.createElement('div');
+            flash.className = 'muzzle-flash';
+            
+            // Posicionar o flash na ponta da arma
+            const barrelLength = type === 'pistol' ? 35 : 40;
+            const flashX = x + Math.cos(angle) * barrelLength;
+            const flashY = y + Math.sin(angle) * barrelLength;
+            
+            flash.style.left = `${flashX - 10}px`;
+            flash.style.top = `${flashY - 10}px`;
+            
+            document.body.appendChild(flash);
+            muzzleFlashes.push(flash);
+            
+            setTimeout(() => {
+                if (flash.parentNode) {
+                    flash.parentNode.removeChild(flash);
+                }
+                const index = muzzleFlashes.indexOf(flash);
+                if (index !== -1) muzzleFlashes.splice(index, 1);
+            }, 100);
+        }
+
+        function createBloodExplosion(x, y, size = 100) {
+            const explosion = document.createElement('div');
+            explosion.className = 'blood-explosion';
+            
+            explosion.style.left = `${x - size/2}px`;
+            explosion.style.top = `${y - size/2}px`;
+            explosion.style.width = `${size}px`;
+            explosion.style.height = `${size}px`;
+            
+            document.body.appendChild(explosion);
+            bloodExplosions.push(explosion);
+            
+            setTimeout(() => {
+                if (explosion.parentNode) {
+                    explosion.parentNode.removeChild(explosion);
+                }
+                const index = bloodExplosions.indexOf(explosion);
+                if (index !== -1) bloodExplosions.splice(index, 1);
+            }, 500);
+        }
+
+        function createBloodParticles(x, y, count = 15) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'blood-particle';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 50;
+                const speed = 2 + Math.random() * 3;
+                const size = 4 + Math.random() * 4;
+                
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                document.body.appendChild(particle);
+                bloodParticles.push({
+                    element: particle,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 60 + Math.random() * 60
+                });
             }
-        };
+        }
+
+        function updateBloodParticles() {
+            for (let i = bloodParticles.length - 1; i >= 0; i--) {
+                const particle = bloodParticles[i];
+                const rect = particle.element.getBoundingClientRect();
+                
+                particle.element.style.left = `${rect.left + particle.vx}px`;
+                particle.element.style.top = `${rect.top + particle.vy}px`;
+                particle.life--;
+                
+                if (particle.life <= 0) {
+                    if (particle.element.parentNode) {
+                        particle.element.parentNode.removeChild(particle.element);
+                    }
+                    bloodParticles.splice(i, 1);
+                }
+            }
+        }
+
+        function createZombieGlow(zombie, type) {
+            const glow = document.createElement('div');
+            glow.className = `zombie-glow zombie-${type}`;
+            
+            // Posicionar o brilho no centro do zumbi
+            const centerX = zombie.x + zombie.width/2;
+            const centerY = zombie.y + zombie.height/2;
+            const size = type === 'boss' ? 140 : 60;
+            
+            glow.style.left = `${centerX - size/2}px`;
+            glow.style.top = `${centerY - size/2}px`;
+            
+            document.body.appendChild(glow);
+            zombieGlows.push({
+                element: glow,
+                zombie: zombie,
+                type: type
+            });
+        }
+
+        function updateZombieGlows() {
+            for (let i = zombieGlows.length - 1; i >= 0; i--) {
+                const glow = zombieGlows[i];
+                const zombie = glow.zombie;
+                
+                // Verificar se o zumbi ainda existe
+                if (!gameState.zombies.includes(zombie)) {
+                    if (glow.element.parentNode) {
+                        glow.element.parentNode.removeChild(glow.element);
+                    }
+                    zombieGlows.splice(i, 1);
+                    continue;
+                }
+                
+                // Atualizar posição do brilho
+                const centerX = zombie.x + zombie.width/2;
+                const centerY = zombie.y + zombie.height/2;
+                const size = glow.type === 'boss' ? 140 : 60;
+                
+                glow.element.style.left = `${centerX - size/2}px`;
+                glow.element.style.top = `${centerY - size/2}px`;
+            }
+        }
 
         function createPlayerSprite() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 50;
-            canvas.height = 50;
-            const ctx = canvas.getContext('2d');
-            
-            ctx.fillStyle = '#55aaff';
-            ctx.fillRect(10, 10, 30, 40);
-            
-            ctx.fillStyle = '#ffccaa';
-            ctx.beginPath();
-            ctx.arc(25, 15, 10, 0, Math.PI * 2);
-            ctx.fill();
-            
-            return canvas;
-        }
+    const canvas = document.createElement('canvas');
+    canvas.width = 50;
+    canvas.height = 50;
+    const ctx = canvas.getContext('2d');
+    
+    // Corpo
+    ctx.fillStyle = '#1a6fb3';
+    ctx.fillRect(15, 15, 20, 25);
+    
+    // Cabeça
+    ctx.fillStyle = '#ffccaa';
+    ctx.beginPath();
+    ctx.arc(25, 15, 10, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Detalhes faciais
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(20, 12, 2, 0, Math.PI * 2);
+    ctx.arc(30, 12, 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(25, 18, 3, 0, Math.PI);
+    ctx.stroke();
+    
+    // Detalhes da roupa
+    ctx.fillStyle = '#0d4d80';
+    ctx.fillRect(15, 25, 20, 5);
+    
+    return canvas;
+}
 
-        function createZombieSprite(color) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 40;
-            canvas.height = 40;
-            const ctx = canvas.getContext('2d');
-            
-            ctx.fillStyle = color;
-            ctx.fillRect(5, 10, 30, 30);
-            
-            ctx.fillStyle = '#8fbb6b';
+function createZombieSprite(color, type = 'normal') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 40;
+    canvas.height = 40;
+    const ctx = canvas.getContext('2d');
+    
+    // Corpo
+    ctx.fillStyle = color;
+    ctx.fillRect(5, 10, 30, 25);
+    
+    // Cabeça
+    ctx.fillStyle = '#8fbb6b';
+    ctx.beginPath();
+    ctx.arc(20, 10, 12, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Olhos
+    ctx.fillStyle = '#a00';
+    ctx.beginPath();
+    ctx.arc(15, 8, 2, 0, Math.PI * 2);
+    ctx.arc(25, 8, 3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Boca
+    ctx.strokeStyle = '#a00';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(20, 15, 5, 0, Math.PI);
+    ctx.stroke();
+    
+    // Detalhes específicos por tipo
+    if (type === 'runner') {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(5, 35, 30, 3);
+    } else if (type === 'brute') {
+        ctx.fillStyle = '#333';
+        ctx.fillRect(5, 35, 30, 5);
+    }
+    
+    return canvas;
+}
+
+function createAlienSprite(color, type = 'normal') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 40;
+    canvas.height = 40;
+    const ctx = canvas.getContext('2d');
+    
+    // Corpo alienígena
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(20, 25, 15, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Cabeça
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(20, 10, 12, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Olhos grandes
+    ctx.fillStyle = '#ffff00';
+    ctx.beginPath();
+    ctx.arc(15, 8, 4, 0, Math.PI * 2);
+    ctx.arc(25, 8, 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Pupilas
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(15, 8, 2, 0, Math.PI * 2);
+    ctx.arc(25, 8, 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Boca pequena
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(20, 15, 3, 0, Math.PI);
+    ctx.fill();
+    
+    // Detalhes específicos por tipo
+    if (type === 'martian') {
+        // Antenas
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(15, 0);
+        ctx.lineTo(10, -5);
+        ctx.moveTo(25, 0);
+        ctx.lineTo(30, -5);
+        ctx.stroke();
+    } else if (type === 'saturnian') {
+        // Anéis
+        ctx.strokeStyle = '#ffcc00';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(20, 25, 18, 5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+    } else if (type === 'plutonian') {
+        // Cristais nas costas
+        ctx.fillStyle = '#00aaff';
+        for (let i = 0; i < 3; i++) {
             ctx.beginPath();
-            ctx.arc(20, 15, 10, 0, Math.PI * 2);
+            ctx.moveTo(5, 15 + i * 10);
+            ctx.lineTo(15, 20 + i * 10);
+            ctx.lineTo(5, 25 + i * 10);
+            ctx.closePath();
             ctx.fill();
-            
-            ctx.fillStyle = '#a00';
-            ctx.beginPath();
-            ctx.arc(15, 12, 2, 0, Math.PI * 2);
-            ctx.arc(25, 12, 3, 0, Math.PI * 2);
-            ctx.fill();
-            
-            return canvas;
         }
+    } else if (type === 'jupiterian') {
+        // Padrão de tempestade
+        ctx.strokeStyle = '#ff8800';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+            ctx.beginPath();
+            ctx.arc(20, 25, 10 + i * 3, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+    
+    return canvas;
+}
+      function createTitanianSprite() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 180;
+    canvas.height = 180;
+    const ctx = canvas.getContext('2d');
+    
+    // Corpo gigante e musculoso
+    ctx.fillStyle = '#5a2d81';
+    ctx.beginPath();
+    ctx.ellipse(90, 100, 60, 80, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Músculos
+    ctx.fillStyle = '#4a1d71';
+    ctx.beginPath();
+    ctx.ellipse(60, 80, 15, 25, 0.5, 0, Math.PI * 2);
+    ctx.ellipse(120, 80, 15, 25, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Cabeça
+    ctx.fillStyle = '#5a2d81';
+    ctx.beginPath();
+    ctx.arc(90, 40, 30, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Olhos múltiplos
+    ctx.fillStyle = '#ff0000';
+    for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(75 + i * 15, 35, 5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // Boca com dentes afiados
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(90, 50, 15, 0, Math.PI);
+    ctx.fill();
+    
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 6; i++) {
+        const x = 75 + i * 5;
+        ctx.fillRect(x, 45, 3, 8);
+    }
+    
+    // Antenas
+    ctx.strokeStyle = '#5a2d81';
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(70 + i * 15, 10);
+        ctx.lineTo(60 + i * 15, -10);
+        ctx.stroke();
+    }
+    
+    // Chifres
+    ctx.fillStyle = '#4a1d71';
+    ctx.beginPath();
+    ctx.moveTo(60, 20);
+    ctx.lineTo(50, 0);
+    ctx.lineTo(70, 15);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(120, 20);
+    ctx.lineTo(130, 0);
+    ctx.lineTo(110, 15);
+    ctx.closePath();
+    ctx.fill();
+    
+    return canvas;
+}
+
 
         function createBossSprite() {
             const canvas = document.createElement('canvas');
@@ -1263,6 +2102,48 @@
             
             return canvas;
         }
+      
+        function createPortalSprite() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 80;
+    canvas.height = 80;
+    const ctx = canvas.getContext('2d');
+    
+    // Portal roxo
+    const gradient = ctx.createRadialGradient(40, 40, 0, 40, 40, 40);
+    gradient.addColorStop(0, 'rgba(200, 0, 255, 0.9)');
+    gradient.addColorStop(0.5, 'rgba(150, 0, 200, 0.7)');
+    gradient.addColorStop(1, 'rgba(100, 0, 150, 0.5)');
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(40, 40, 40, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Efeito de vortex
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.arc(40, 40, 30 - i * 5, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+    
+    // Partículas brilhantes
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * Math.PI * 2;
+        const distance = 25;
+        const x = 40 + Math.cos(angle) * distance;
+        const y = 40 + Math.sin(angle) * distance;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    return canvas;
+}
 
         function createTerrainSprite(color) {
             const canvas = document.createElement('canvas');
@@ -1286,172 +2167,257 @@
             return canvas;
         }
 
+        const sprites = {
+            player: createPlayerSprite(),
+            zombies: {
+            normal: createZombieSprite('#8fbb6b', 'normal'),
+            runner: createZombieSprite('#c78f6b', 'runner'),
+            brute: createZombieSprite('#6b8fbb', 'brute'),
+            crawler: createZombieSprite('#6b8f6b', 'crawler'),
+            toxic: createZombieSprite('#8fbb8f', 'toxic'),
+            tank: createZombieSprite('#ff8800', 'tank'),
+            fast: createZombieSprite('#aa55ff', 'fast'),
+            spitter: createZombieSprite('#55aaff', 'spitter'),
+            sniper: createZombieSprite('#5555ff', 'sniper'),
+            boss: createBossSprite()
+        },
+            aliens: {  // NOVO
+            normal: createAlienSprite('#8a2be2', 'normal'),
+            martian: createAlienSprite('#ff4500', 'martian'),
+            saturnian: createAlienSprite('#deb887', 'saturnian'),
+            plutonian: createAlienSprite('#4169e1', 'plutonian'),
+            jupiterian: createAlienSprite('#9370db', 'jupiterian'),
+            titanian: createTitanianSprite()
+        },
+            items: {
+                pistol: createItemSprite('🔫', '#ff5555'),
+                shotgun: createItemSprite('💥', '#ffaa00'),
+                pistolAmmo: createItemSprite('🔹', '#55aaff'),
+                shotgunAmmo: createItemSprite('🔸', '#ffaa55'),
+                medkit: createItemSprite('🩹', '#55ff55'),
+                grenade: createItemSprite('🧨', '#ff55ff'),
+                coin: createItemSprite('🪙', '#ffcc00'),
+                moonCoin: createItemSprite('🌑', 'ffcc00'),  // NOVO
+                laserRifle: createItemSprite('🔋', '#00ff00'),
+                laserAmmo: null
+            },
+            weapons: {
+                pistol: createWeaponSprite('#777', '#ffcc55'),
+                shotgun: createShotgunSprite(),
+                knife: createKnifeSprite(),
+                laserRifle: createLaserRifleSprite(),
+                medkit: createMedkitSprite(),
+                grenade: createGrenadeSprite()
+            },
+            terrain: {
+                grass: createTerrainSprite('#3a5c3a'),
+                road: createTerrainSprite('#555555'),
+                water: createTerrainSprite('#3a5c8f'),
+                building: createTerrainSprite('#8f3a3a')
+            },
+                portal: createPortalSprite()  
+        };
+
         class Player {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.width = 40;
-                this.height = 40;
-                this.speed = config.playerSpeed;
-                this.health = 100;
-                this.maxHealth = 100;
-                this.stamina = 100;
-                this.maxStamina = 100;
-                this.direction = { x: 0, y: 0 };
-                this.lastShot = 0;
-                this.isRunning = false;
-                this.angle = 0;
-                this.knifeAngle = 0;
-                this.isAttacking = false;
-                this.damageMultiplier = 1;
-                this.defenseMultiplier = 1;
-                this.laserRifleCharging = false;
-                this.laserRifleChargeTime = 0;
-                this.baseDamageMultiplier = 1;
-                this.baseDefenseMultiplier = 1;
-                this.baseMaxHealth = 100;
-                this.poisoned = false;
-                this.poisonTimer = 0;
-                this.poisonDamage = 0;
-            }
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.width = 40;
+        this.height = 40;
+        this.speed = config.playerSpeed;
+        this.health = 100;
+        this.maxHealth = 100;
+        this.stamina = 100;
+        this.maxStamina = 100;
+        this.direction = { x: 0, y: 0 };
+        this.lastShot = 0;
+        this.isRunning = false;
+        this.angle = 0;
+        this.knifeAngle = 0;
+        this.isAttacking = false;
+        this.damageMultiplier = 1;
+        this.defenseMultiplier = 1;
+        this.laserRifleCharging = false;
+        this.laserRifleChargeTime = 0;
+        this.baseDamageMultiplier = 1;
+        this.baseDefenseMultiplier = 1;
+        this.baseMaxHealth = 100;
+        this.poisoned = false;
+        this.poisonTimer = 0;
+        this.poisonDamage = 0;
+        // Nova propriedade para controlar se o jogador está se movendo
+        this.isMoving = false;
+        // Mira independente - NOVO
+        this.crosshairX = x + this.width / 2;
+        this.crosshairY = y + this.height / 2;
+        
+    }
 
-            update() {
-                const speedMultiplier = this.isRunning ? (this.stamina > 0 ? 1.8 : 1) : 1;
-                this.x += this.direction.x * this.speed * speedMultiplier;
-                this.y += this.direction.y * this.speed * speedMultiplier;
+   update() {
+    // Atualizar posição apenas se o jogador estiver se movendo
+    if (this.isMoving) {
+        const speedMultiplier = this.isRunning ? (this.stamina > 0 ? 1.8 : 1) : 1;
+        this.x += this.direction.x * this.speed * speedMultiplier;
+        this.y += this.direction.y * this.speed * speedMultiplier;
 
-                this.x = Math.max(0, Math.min(config.width - this.width, this.x));
-                this.y = Math.max(0, Math.min(config.height - this.height, this.y));
+        this.x = Math.max(0, Math.min(config.width - this.width, this.x));
+        this.y = Math.max(0, Math.min(config.height - this.height, this.y));
+        
+        // Atualizar mira junto com o jogador - NOVO
+        this.crosshairX += this.direction.x * this.speed * speedMultiplier;
+        this.crosshairY += this.direction.y * this.speed * speedMultiplier;
+    }
 
-                if (this.isRunning) {
-                    this.stamina -= 0.3;
-                    if (this.stamina <= 0) {
-                        this.stamina = 0;
-                        this.isRunning = false;
-                    }
-                } else {
-                    this.stamina += 0.15;
-                    if (this.stamina > this.maxStamina) this.stamina = this.maxStamina;
-                }
+    if (this.isRunning) {
+        this.stamina -= 0.3;
+        if (this.stamina <= 0) {
+            this.stamina = 0;
+            this.isRunning = false;
+        }
+    } else {
+        this.stamina += 0.15;
+        if (this.stamina > this.maxStamina) this.stamina = this.maxStamina;
+    }
 
-                document.getElementById('health').textContent = Math.floor(this.health);
-                document.getElementById('healthBarFill').style.width = `${(this.health / this.maxHealth) * 100}%`;
-                document.getElementById('stamina').textContent = Math.floor(this.stamina);
-                document.getElementById('staminaBarFill').style.width = `${(this.stamina / this.maxStamina) * 100}%`;
+    document.getElementById('health').textContent = Math.floor(this.health);
+    document.getElementById('healthBarFill').style.width = `${(this.health / this.maxHealth) * 100}%`;
+    document.getElementById('stamina').textContent = Math.floor(this.stamina);
+    document.getElementById('staminaBarFill').style.width = `${(this.stamina / this.maxStamina) * 100}%`;
 
-                if (this.isAttacking) {
-                    this.knifeAngle += 0.3;
-                    if (this.knifeAngle >= Math.PI) {
-                        this.knifeAngle = 0;
-                        this.isAttacking = false;
-                    }
-                }
+    if (this.isAttacking) {
+        this.knifeAngle += 0.3;
+        if (this.knifeAngle >= Math.PI) {
+            this.knifeAngle = 0;
+            this.isAttacking = false;
+        }
+    }
 
-                if (this.laserRifleCharging) {
-                    this.laserRifleChargeTime++;
-                    
-                    if (this.laserRifleChargeTime % 10 === 0) {
-                        const barrelX = this.x + this.width / 2 + Math.cos(this.angle) * 80;
-                        const barrelY = this.y + this.height / 2 + Math.sin(this.angle) * 80;
-                        
-                        gameState.laserChargeEffects.push({
-                            x: barrelX,
-                            y: barrelY,
-                            timer: 30,
-                            size: 5 + Math.random() * 10
-                        });
-                    }
-                    
-                    if (this.laserRifleChargeTime >= 180) {
-                        this.laserRifleCharging = false;
-                        this.laserRifleChargeTime = 0;
-                        this.fireLaserRifle();
-                    }
-                }
+    if (this.laserRifleCharging) {
+        this.laserRifleChargeTime++;
+        
+        if (this.laserRifleChargeTime % 10 === 0) {
+            const barrelX = this.x + this.width / 2 + Math.cos(this.angle) * 80;
+            const barrelY = this.y + this.height / 2 + Math.sin(this.angle) * 80;
+            
+            gameState.laserChargeEffects.push({
+                x: barrelX,
+                y: barrelY,
+                timer: 30,
+                size: 5 + Math.random() * 10
+            });
+        }
+        
+        if (this.laserRifleChargeTime >= 180) {
+            this.laserRifleCharging = false;
+            this.laserRifleChargeTime = 0;
+            this.fireLaserRifle();
+        }
+    }
 
-                if (this.poisoned) {
-                    this.poisonTimer--;
-                    if (this.poisonTimer <= 0) {
-                        this.poisoned = false;
-                        document.getElementById('poisonEffect').style.opacity = '0';
-                    } else if (this.poisonTimer % 60 === 0) {
-                        this.takeDamage(this.poisonDamage, true);
-                    }
-                }
+    if (this.poisoned) {
+        this.poisonTimer--;
+        if (this.poisonTimer <= 0) {
+            this.poisoned = false;
+            document.getElementById('poisonEffect').style.opacity = '0';
+        } else if (this.poisonTimer % 60 === 0) {
+            this.takeDamage(this.poisonDamage, true);
+        }
+    }
 
-                for (let i = gameState.items.length - 1; i >= 0; i--) {
-                    const item = gameState.items[i];
-                    if (
-                        this.x < item.x + item.width &&
-                        this.x + this.width > item.x &&
-                        this.y < item.y + item.height &&
-                        this.y + this.height > item.y
-                    ) {
-                        this.pickupItem(item, i);
-                    }
-                }
+    for (let i = gameState.items.length - 1; i >= 0; i--) {
+        const item = gameState.items[i];
+        if (
+            this.x < item.x + item.width &&
+            this.x + this.width > item.x &&
+            this.y < item.y + item.height &&
+            this.y + this.height > item.y
+        ) {
+            this.pickupItem(item, i);
+        }
+    }
 
-                for (let i = gameState.acidBullets.length - 1; i >= 0; i--) {
-                    const acid = gameState.acidBullets[i];
-                    if (
-                        this.x < acid.x + acid.width &&
-                        this.x + this.width > acid.x &&
-                        this.y < acid.y + acid.height &&
-                        this.y + this.height > acid.y
-                    ) {
-                        this.takeDamage(5);
-                        gameState.acidBullets.splice(i, 1);
-                    }
-                }
-                
-                for (let i = gameState.bossProjectiles.length - 1; i >= 0; i--) {
-                    const projectile = gameState.bossProjectiles[i];
-                    if (
-                        this.x < projectile.x + projectile.width &&
-                        this.x + this.width > projectile.x &&
-                        this.y < projectile.y + projectile.height &&
-                        this.y + this.height > projectile.y
-                    ) {
-                        this.takeDamage(15);
-                        gameState.bossProjectiles.splice(i, 1);
-                    }
-                }
-                
-                for (let i = gameState.bossVomits.length - 1; i >= 0; i--) {
-                    const vomit = gameState.bossVomits[i];
-                    if (
-                        this.x < vomit.x + vomit.width &&
-                        this.x + this.width > vomit.x &&
-                        this.y < vomit.y + vomit.height &&
-                        this.y + this.height > vomit.y
-                    ) {
-                        this.takeDamage(20);
-                        this.applyPoison(2, 180);
-                        gameState.bossVomits.splice(i, 1);
-                        
-                        createParticle(
-                            vomit.x, vomit.y,
-                            (Math.random() - 0.5) * 4,
-                            (Math.random() - 0.5) * 4,
-                            '#ff0000',
-                            60
-                        );
-                    }
-                }
-                
-                for (let i = gameState.sniperBullets.length - 1; i >= 0; i--) {
-                    const bullet = gameState.sniperBullets[i];
-                    if (
-                        this.x < bullet.x + bullet.width &&
-                        this.x + this.width > bullet.x &&
-                        this.y < bullet.y + bullet.height &&
-                        this.y + this.height > bullet.y
-                    ) {
-                        this.takeDamage(15);
-                        gameState.sniperBullets.splice(i, 1);
-                    }
-                }
-            }
+    for (let i = gameState.acidBullets.length - 1; i >= 0; i--) {
+        const acid = gameState.acidBullets[i];
+        if (
+            this.x < acid.x + acid.width &&
+            this.x + this.width > acid.x &&
+            this.y < acid.y + acid.height &&
+            this.y + this.height > acid.y
+        ) {
+            this.takeDamage(5);
+            gameState.acidBullets.splice(i, 1);
+        }
+    }
+    
+    for (let i = gameState.bossProjectiles.length - 1; i >= 0; i--) {
+        const projectile = gameState.bossProjectiles[i];
+        if (
+            this.x < projectile.x + projectile.width &&
+            this.x + this.width > projectile.x &&
+            this.y < projectile.y + projectile.height &&
+            this.y + this.height > projectile.y
+        ) {
+            this.takeDamage(15);
+            gameState.bossProjectiles.splice(i, 1);
+        }
+    }
+    
+    for (let i = gameState.bossVomits.length - 1; i >= 0; i--) {
+        const vomit = gameState.bossVomits[i];
+        if (
+            this.x < vomit.x + vomit.width &&
+            this.x + this.width > vomit.x &&
+            this.y < vomit.y + vomit.height &&
+            this.y + this.height > vomit.y
+        ) {
+            this.takeDamage(20);
+            this.applyPoison(2, 180);
+            gameState.bossVomits.splice(i, 1);
+            
+            createParticle(
+                vomit.x, vomit.y,
+                (Math.random() - 0.5) * 4,
+                (Math.random() - 0.5) * 4,
+                '#ff0000',
+                60
+            );
+        }
+    }
+    
+    for (let i = gameState.sniperBullets.length - 1; i >= 0; i--) {
+        const bullet = gameState.sniperBullets[i];
+        if (
+            this.x < bullet.x + bullet.width &&
+            this.x + this.width > bullet.x &&
+            this.y < bullet.y + bullet.height &&
+            this.y + this.height > bullet.y
+        ) {
+            this.takeDamage(15);
+            gameState.sniperBullets.splice(i, 1);
+        }
+    }
+    
+    // Verificar se entrou no portal - NOVO
+    if (gameState.portal && !gameState.inAlienWorld) {
+        const dx = this.x + this.width/2 - gameState.portal.x;
+        const dy = this.y + this.height/2 - gameState.portal.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < 60) {
+            this.enterAlienWorld();
+        }
+    }
+    
+    // Atualizar mira - NOVO
+    crosshair.style.left = `${this.crosshairX}px`;
+    crosshair.style.top = `${this.crosshairY}px`;
+    
+    // Atualizar ângulo baseado na mira - NOVO
+    this.angle = Math.atan2(
+        this.crosshairY - (this.y + this.height / 2),
+        this.crosshairX - (this.x + this.width / 2)
+    );
+}
 
             applyPoison(damagePerSecond, duration) {
                 this.poisoned = true;
@@ -1467,6 +2433,7 @@
                     updateCoinUI();
                     return;
                 }
+              
 
                 if (item.type === 'pistolAmmo') {
                     for (let i = 0; i < gameState.inventory.length; i++) {
@@ -1564,6 +2531,7 @@
                 
                 const weaponType = gameState.inventory[gameState.selectedSlot].type;
                 const weaponAmmo = gameState.inventory[gameState.selectedSlot].ammo;
+                
                 
                 if (weaponType === 'knife' && this.isAttacking) {
                     ctx.save();
@@ -1772,6 +2740,8 @@
                     damageTimer: 0,
                     width: 90
                 });
+              
+                
                 
                 gameState.laserRifleCooldown = gameState.activePotions.cooldown.active ? 
                     gameState.potionCooldowns.laserRifle : gameState.baseCooldowns.laserRifle;
@@ -1796,7 +2766,545 @@
                 // Os cooldowns voltam ao normal quando a poção expira
             }
         }
+      
+          class Alien {
+    constructor(x, y, type = 'normal') {
+        this.x = x;
+        this.y = y;
+        this.width = type === 'titanian' ? 180 : 40;
+        this.height = type === 'titanian' ? 180 : 40;
+        this.type = type;
+        
+        // Configurações baseadas no tipo
+        const baseHealth = 250; // Vida de um zumbi tank
+        
+        switch (type) {
+            case 'martian':
+                this.health = baseHealth * 1.3;
+                this.damage = 12;
+                break;
+            case 'saturnian':
+                this.health = baseHealth * 0.6;
+                this.damage = 15;
+                break;
+            case 'plutonian':
+                this.health = baseHealth * 2.0;
+                this.damage = 30;
+                break;
+            case 'jupiterian':
+                this.health = baseHealth * 2.2;
+                this.damage = 10;
+                break;
+            case 'titanian':
+                this.health = baseHealth * 4.0; // 300% a mais que o boss normal
+                this.damage = 48; // 60% a mais que o boss normal
+                break;
+            default:
+                this.health = baseHealth;
+                this.damage = 10;
+        }
+        
+        this.speed = this.getSpeed();
+        this.detectionRange = 300;
+        this.attackCooldown = 0;
+        this.color = this.getColor();
+        this.randomAngle = Math.random() * Math.PI * 2;
+        this.lastSandstorm = 0;
+        this.moonCoinValue = this.getMoonCoinValue();
+    }
+    
+    getSpeed() {
+        switch (this.type) {
+            case 'saturnian': return 2.4; // 60% mais rápido
+            case 'jupiterian': return 1.5;
+            case 'titanian': return 1.2;
+            default: return 1.8;
+        }
+    }
+    
+    getColor() {
+        switch (this.type) {
+            case 'martian': return '#ff4500';
+            case 'saturnian': return '#deb887';
+            case 'plutonian': return '#4169e1';
+            case 'jupiterian': return '#9370db';
+            case 'titanian': return '#5a2d81';
+            default: return '#8a2be2';
+        }
+    }
+    
+    getMoonCoinValue() {
+        switch (this.type) {
+            case 'normal': return 5;
+            case 'martian': return 8;
+            case 'saturnian': return 6;
+            case 'plutonian': return 15;
+            case 'jupiterian': return 12;
+            case 'titanian': return 100;
+            default: return 5;
+        }
+    }
+    
+    update() {
+        const player = gameState.player;
+        const dx = player.x - this.x;
+        const dy = player.y - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
 
+        if (distance < this.detectionRange) {
+            const angle = Math.atan2(dy, dx);
+            this.x += Math.cos(angle) * this.speed;
+            this.y += Math.sin(angle) * this.speed;
+            
+            if (distance < (this.type === 'titanian' ? 80 : 40) && this.attackCooldown <= 0) {
+                player.takeDamage(this.damage);
+                this.attackCooldown = this.type === 'titanian' ? 30 : 60;
+            }
+            
+            // Habilidade especial do Jupiteriano
+            if (this.type === 'jupiterian' && Date.now() - this.lastSandstorm > 10000) {
+                this.lastSandstorm = Date.now();
+                this.createSandstorm();
+            }
+        } else {
+            if (Math.random() < 0.02) {
+                this.randomAngle = Math.random() * Math.PI * 2;
+            }
+            this.x += Math.cos(this.randomAngle) * this.speed * 0.5;
+            this.y += Math.sin(this.randomAngle) * this.speed * 0.5;
+        }
+
+        if (this.attackCooldown > 0) this.attackCooldown--;
+
+        this.x = Math.max(0, Math.min(config.width - this.width, this.x));
+        this.y = Math.max(0, Math.min(config.height - this.height, this.y));
+    }
+    
+    createSandstorm() {
+        for (let i = 0; i < 3; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 100 + Math.random() * 100;
+            const startX = this.x + this.width/2 + Math.cos(angle) * distance;
+            const startY = this.y + this.height/2 + Math.sin(angle) * distance;
+            
+            gameState.sandstorms.push({
+                x: startX,
+                y: startY,
+                timer: 180,
+                damage: this.damage
+            });
+        }
+    }
+
+    draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.beginPath();
+        ctx.ellipse(
+            this.x + this.width / 2,
+            this.y + this.height - 5,
+            this.width / 2,
+            this.width / 6,
+            0, 0, Math.PI * 2
+        );
+        ctx.fill();
+        
+        let sprite;
+        switch (this.type) {
+            case 'martian': sprite = sprites.aliens.martian; break;
+            case 'saturnian': sprite = sprites.aliens.saturnian; break;
+            case 'plutonian': sprite = sprites.aliens.plutonian; break;
+            case 'jupiterian': sprite = sprites.aliens.jupiterian; break;
+            case 'titanian': sprite = sprites.aliens.titanian; break;
+            default: sprite = sprites.aliens.normal;
+        }
+        
+        ctx.drawImage(sprite, this.x, this.y, this.width, this.height);
+        
+        // Barra de vida
+        if (this.health < this.getMaxHealth()) {
+            ctx.fillStyle = '#300';
+            ctx.fillRect(this.x, this.y - 12, this.width, 5);
+            ctx.fillStyle = '#f0f';
+            ctx.fillRect(this.x, this.y - 12, this.width * (this.health / this.getMaxHealth()), 5);
+        }
+    }
+    
+    getMaxHealth() {
+        const baseHealth = 250;
+        
+        switch (this.type) {
+            case 'martian': return baseHealth * 1.3;
+            case 'saturnian': return baseHealth * 0.6;
+            case 'plutonian': return baseHealth * 2.0;
+            case 'jupiterian': return baseHealth * 2.2;
+            case 'titanian': return baseHealth * 4.0;
+            default: return baseHealth;
+        }
+    }
+
+    takeDamage(amount) {
+        this.health -= amount;
+        if (this.health <= 0) {
+            // Dropar moeda rosa
+            gameState.items.push({
+                type: 'moonCoin',
+                x: this.x,
+                y: this.y,
+                width: 20,
+                height: 20,
+                value: this.moonCoinValue
+            });
+            
+            // Chance de dropar arma secreta
+            if (!gameState.hasLaserRifle) {
+                let dropChance = 0.001; // 0.1% para alienígenas normais
+                if (this.type === 'titanian') {
+                    dropChance = 0.005; // 0.5% para o titaniano
+                }
+                
+                if (Math.random() < dropChance) {
+                    gameState.items.push({
+                        type: 'laserRifle',
+                        x: this.x,
+                        y: this.y,
+                        width: 30,
+                        height: 30
+                    });
+                }
+            }
+            
+            gameState.moonCoins += this.moonCoinValue;
+            updateMoonCoinUI();
+            
+            this.createDeathEffect();
+            
+            if (this.type === 'titanian') {
+                gameState.alienBossSpawned = false;
+                gameState.alienBossAlive = false;
+                endAlienWave();
+            }
+            
+            const index = gameState.aliens.indexOf(this);
+            if (index !== -1) gameState.aliens.splice(index, 1);
+            gameState.aliensSpawned--;
+        }
+    }
+    
+    createDeathEffect() {
+        createBloodExplosion(this.x + this.width/2, this.y + this.height/2, 
+                            this.type === 'titanian' ? 200 : 100);
+        createBloodParticles(this.x + this.width/2, this.y + this.height/2, 
+                           this.type === 'titanian' ? 50 : 15);
+        
+        // Efeito de morte alienígena
+        for (let i = 0; i < 15; i++) {
+            createParticle(
+                this.x + this.width/2,
+                this.y + this.height/2,
+                (Math.random() - 0.5) * 6,
+                (Math.random() - 0.5) * 6,
+                this.color,
+                60
+            );
+        }
+    }
+}
+
+      
+        function spawnPortal() {
+    if (!gameState.inAlienWorld && !gameState.portalSpawned && gameState.day % 10 === 0 && Math.random() < 0.05) {
+        gameState.portal = {
+            x: Math.random() * (config.width - 100),
+            y: Math.random() * (config.height - 100),
+            width: 80,
+            height: 80
+        };
+        gameState.portalSpawned = true;
+    }
+}
+
+// Função para iniciar wave alienígena
+function startAlienWave() {
+    gameState.aliensToSpawn = config.baseAliensPerWave + (gameState.alienWave - 1) * config.alienIncreasePerWave;
+    gameState.aliensSpawned = 0;
+    gameState.alienBossSpawned = false;
+    gameState.alienBossAlive = false;
+    
+    // Spawnar alienígenas baseado na wave
+    spawnAliens();
+    
+    // Iniciar contador para próxima wave
+    gameState.gameTime = 0;
+}
+
+// Função para spawnar alienígenas
+function spawnAliens() {
+    const alienTypes = ['normal'];
+    
+    // Adicionar tipos especiais baseado na wave
+    if (gameState.alienWave >= 2) alienTypes.push('martian');
+    if (gameState.alienWave >= 3) alienTypes.push('saturnian');
+    if (gameState.alienWave >= 4) alienTypes.push('plutonian');
+    if (gameState.alienWave >= 5) alienTypes.push('jupiterian');
+    
+    // Spawnar boss a cada 5 waves
+    if (gameState.alienWave % 5 === 0 && gameState.aliensSpawned >= Math.floor(gameState.aliensToSpawn * 0.7)) {
+        spawnTitanian();
+        gameState.alienBossSpawned = true;
+        gameState.alienBossAlive = true;
+        return;
+    }
+    
+    // Spawnar alienígenas normais
+    while (gameState.aliensSpawned < gameState.aliensToSpawn) {
+        const side = Math.floor(Math.random() * 4);
+        let x, y;
+        
+        switch (side) {
+            case 0: x = -50; y = Math.random() * config.height; break;
+            case 1: x = config.width + 50; y = Math.random() * config.height; break;
+            case 2: x = Math.random() * config.width; y = -50; break;
+            case 3: x = Math.random() * config.width; y = config.height + 50; break;
+        }
+        
+        const selectedType = alienTypes[Math.floor(Math.random() * alienTypes.length)];
+        const newAlien = new Alien(x, y, selectedType);
+        gameState.aliens.push(newAlien);
+        gameState.aliensSpawned++;
+    }
+}
+
+// Função para spawnar titaniano
+function spawnTitanian() {
+    const side = Math.floor(Math.random() * 4);
+    let x, y;
+    
+    switch (side) {
+        case 0: x = -90; y = Math.random() * config.height; break;
+        case 1: x = config.width + 90; y = Math.random() * config.height; break;
+        case 2: x = Math.random() * config.width; y = -90; break;
+        case 3: x = Math.random() * config.width; y = config.height + 90; break;
+    }
+    
+    const newTitanian = new Alien(x, y, 'titanian');
+    gameState.aliens.push(newTitanian);
+    gameState.aliensSpawned++;
+}
+
+// Função para finalizar wave alienígena
+function endAlienWave() {
+    gameState.alienWave++;
+    gameState.aliensToSpawn = config.baseAliensPerWave + (gameState.alienWave - 1) * config.alienIncreasePerWave;
+    gameState.aliensSpawned = 0;
+    
+    // Abrir loja da lua
+    openMoonShop();
+}
+
+// Função para abrir loja da lua
+function openMoonShop() {
+    if (gameState.inAlienWorld) {
+        gameState.moonShopOpen = true;
+        document.getElementById('moonStore').style.display = 'block';
+        updateMoonShopButtons();
+    }
+}
+
+// Função para fechar loja da lua
+function closeMoonShop() {
+    gameState.moonShopOpen = false;
+    document.getElementById('moonStore').style.display = 'none';
+    
+    // Iniciar próxima wave
+    if (gameState.inAlienWorld) {
+        startAlienWave();
+    }
+}
+
+// Atualizar UI das moedas da lua
+function updateMoonCoinUI() {
+    document.getElementById('moonCoinCount').textContent = gameState.moonCoins;
+}
+
+// Atualizar botões da loja da lua
+function updateMoonShopButtons() {
+    document.getElementById('buyMoonAmmo').disabled = gameState.moonCoins < gameState.moonShopPrices.ammo;
+    document.getElementById('buyMoonShotgunAmmo').disabled = gameState.moonCoins < gameState.moonShopPrices.shotgunAmmo;
+    document.getElementById('buyMoonMedkit').disabled = gameState.moonCoins < gameState.moonShopPrices.medkit;
+    document.getElementById('buyMoonGrenades').disabled = gameState.moonCoins < gameState.moonShopPrices.grenades;
+    document.getElementById('buyMoonHealth').disabled = gameState.moonCoins < gameState.moonShopPrices.health;
+    document.getElementById('buyMoonDamage').disabled = gameState.moonCoins < gameState.moonShopPrices.damage;
+    document.getElementById('buyMoonSpeed').disabled = gameState.moonCoins < gameState.moonShopPrices.speed;
+    document.getElementById('buyMoonStorage').disabled = gameState.moonCoins < gameState.moonShopPrices.storage;
+    document.getElementById('buyMoonStrengthPotion').disabled = gameState.moonCoins < gameState.moonShopPrices.strengthPotion || gameState.activePotions.strength.active;
+    document.getElementById('buyMoonLuckPotion').disabled = gameState.moonCoins < gameState.moonShopPrices.luckPotion || gameState.activePotions.luck.active;
+    document.getElementById('buyMoonAmmoPotion').disabled = gameState.moonCoins < gameState.moonShopPrices.ammoPotion || gameState.activePotions.infiniteAmmo.active;
+    document.getElementById('buyMoonCooldownPotion').disabled = gameState.moonCoins < gameState.moonShopPrices.cooldownPotion || gameState.activePotions.cooldown.active;
+}
+      
+          function buyMoonAmmo() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.ammo) {
+        for (let i = 0; i < gameState.inventory.length; i++) {
+            if (gameState.inventory[i].type === 'pistol') {
+                const maxAmmo = gameState.inventory[i].maxAmmo;
+                const currentAmmo = gameState.inventory[i].ammo;
+                const ammoToAdd = Math.min(16, maxAmmo - currentAmmo); // 30% a mais
+                
+                gameState.inventory[i].ammo += ammoToAdd;
+                gameState.moonCoins -= gameState.moonShopPrices.ammo;
+                updateInventoryUI();
+                updateMoonCoinUI();
+                updateMoonShopButtons();
+                break;
+            }
+        }
+    }
+}
+
+function buyMoonShotgunAmmo() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.shotgunAmmo) {
+        for (let i = 0; i < gameState.inventory.length; i++) {
+            if (gameState.inventory[i].type === 'shotgun') {
+                const maxAmmo = gameState.inventory[i].maxAmmo;
+                const currentAmmo = gameState.inventory[i].ammo;
+                const ammoToAdd = Math.min(7, maxAmmo - currentAmmo); // 30% a mais
+                
+                gameState.inventory[i].ammo += ammoToAdd;
+                gameState.moonCoins -= gameState.moonShopPrices.shotgunAmmo;
+                updateInventoryUI();
+                updateMoonCoinUI();
+                updateMoonShopButtons();
+                break;
+            }
+        }
+    }
+}
+
+function buyMoonHealth() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.health) {
+        gameState.player.increaseMaxHealth(10);
+        gameState.moonCoins -= gameState.moonShopPrices.health;
+        gameState.moonShopPrices.health = Math.floor(gameState.moonShopPrices.health * 1.2);
+        updateMoonCoinUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonDamage() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.damage) {
+        gameState.player.increaseDamage(0.1);
+        gameState.moonCoins -= gameState.moonShopPrices.damage;
+        gameState.moonShopPrices.damage = Math.floor(gameState.moonShopPrices.damage * 1.2);
+        updateMoonCoinUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonSpeed() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.speed) {
+        gameState.player.increaseMaxStamina(10);
+        gameState.moonCoins -= gameState.moonShopPrices.speed;
+        gameState.moonShopPrices.speed = Math.floor(gameState.moonShopPrices.speed * 1.2);
+        updateMoonCoinUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonStorage() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.storage) {
+        gameState.player.increaseStorage();
+        gameState.moonCoins -= gameState.moonShopPrices.storage;
+        gameState.moonShopPrices.storage = Math.floor(gameState.moonShopPrices.storage * 1.2);
+        updateMoonCoinUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonMedkit() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.medkit) {
+        for (let i = 0; i < gameState.inventory.length; i++) {
+            if (gameState.inventory[i].type === 'medkit') {
+                const maxAmmo = gameState.inventory[i].maxAmmo;
+                const currentAmmo = gameState.inventory[i].ammo;
+                
+                if (currentAmmo < maxAmmo) {
+                    gameState.inventory[i].ammo += 1;
+                    gameState.moonCoins -= gameState.moonShopPrices.medkit;
+                    updateInventoryUI();
+                    updateMoonCoinUI();
+                    updateMoonShopButtons();
+                }
+                break;
+            }
+        }
+    }
+}
+
+function buyMoonGrenades() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.grenades) {
+        for (let i = 0; i < gameState.inventory.length; i++) {
+            if (gameState.inventory[i].type === 'grenade') {
+                const maxAmmo = gameState.inventory[i].maxAmmo;
+                const currentAmmo = gameState.inventory[i].ammo;
+                
+                if (currentAmmo < maxAmmo) {
+                    gameState.inventory[i].ammo += 2;
+                    gameState.moonCoins -= gameState.moonShopPrices.grenades;
+                    updateInventoryUI();
+                    updateMoonCoinUI();
+                    updateMoonShopButtons();
+                }
+                break;
+            }
+        }
+    }
+}
+
+function buyMoonStrengthPotion() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.strengthPotion && !gameState.activePotions.strength.active) {
+        gameState.moonCoins -= gameState.moonShopPrices.strengthPotion;
+        gameState.activePotions.strength.active = true;
+        gameState.activePotions.strength.daysLeft = 3;
+        gameState.player.applyStrengthPotion();
+        updateMoonCoinUI();
+        updateActivePotionsUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonLuckPotion() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.luckPotion && !gameState.activePotions.luck.active) {
+        gameState.moonCoins -= gameState.moonShopPrices.luckPotion;
+        gameState.activePotions.luck.active = true;
+        gameState.activePotions.luck.daysLeft = 1;
+        updateMoonCoinUI();
+        updateActivePotionsUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonAmmoPotion() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.ammoPotion && !gameState.activePotions.infiniteAmmo.active) {
+        gameState.moonCoins -= gameState.moonShopPrices.ammoPotion;
+        gameState.activePotions.infiniteAmmo.active = true;
+        gameState.activePotions.infiniteAmmo.daysLeft = 2;
+        updateMoonCoinUI();
+        updateActivePotionsUI();
+        updateMoonShopButtons();
+    }
+}
+
+function buyMoonCooldownPotion() {
+    if (gameState.moonCoins >= gameState.moonShopPrices.cooldownPotion && !gameState.activePotions.cooldown.active) {
+        gameState.moonCoins -= gameState.moonShopPrices.cooldownPotion;
+        gameState.activePotions.cooldown.active = true;
+        gameState.activePotions.cooldown.daysLeft = 2;
+        gameState.player.applyCooldownPotion();
+        updateMoonCoinUI();
+        updateActivePotionsUI();
+        updateMoonShopButtons();
+    }
+}
         function showSecretWeaponMessage() {
             const message = document.getElementById('secretWeaponMessage');
             message.style.display = 'block';
@@ -2080,6 +3588,16 @@
             gameState.coins = 0;
             gameState.playerDamageMultiplier = 1;
             gameState.playerDefenseMultiplier = 1;
+            gameState.inAlienWorld = false;
+            gameState.alienWave = 1;
+            gameState.aliensToSpawn = 0;
+            gameState.aliensSpawned = 0;
+            gameState.alienBossSpawned = false;
+            gameState.alienBossAlive = false;
+            gameState.portalSpawned = false;
+            gameState.portal = null;
+            gameState.sandstorms = [];
+            gameState.moonCoins = 0;
             
             // Aplicar configurações de dificuldade
             const difficulty = difficultySettings[gameState.difficulty];
@@ -2158,390 +3676,506 @@
                 });
             }
             
+            // Mostrar logo durante o jogo
+            document.getElementById('gameLogo').style.display = 'flex';
+            
             gameLoop();
             dayNightCycle();
             itemSpawnLoop();
         }
+      
+      
+            function createShotgunEffect(x, y, angle) {
+    for (let i = 0; i < 5; i++) {
+        const effect = document.createElement('div');
+        effect.className = 'shotgun-effect';
+        
+        const spread = (i - 2) * Math.PI / 16;
+        const finalAngle = angle + spread;
+        
+        effect.style.left = `${x}px`;
+        effect.style.top = `${y}px`;
+        effect.style.setProperty('--angle', `${finalAngle}rad`);
+        
+        document.body.appendChild(effect);
+        
+        setTimeout(() => {
+            if (effect.parentNode) {
+                effect.parentNode.removeChild(effect);
+            }
+        }, 200);
+    }
+}
+
+function createEnhancedExplosion(x, y) {
+    const explosion = document.createElement('div');
+    explosion.className = 'enhanced-explosion';
+    
+    explosion.style.left = `${x - 75}px`;
+    explosion.style.top = `${y - 75}px`;
+    
+    document.body.appendChild(explosion);
+    
+    // Adicionar partículas de explosão
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'blood-particle';
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 100;
+        const speed = 3 + Math.random() * 4;
+        const size = 4 + Math.random() * 6;
+        
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.background = i % 3 === 0 ? '#ff8800' : (i % 3 === 1 ? '#ff5500' : '#ff0000');
+        
+        document.body.appendChild(particle);
+        bloodParticles.push({
+            element: particle,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80 + Math.random() * 80
+        });
+    }
+    
+    setTimeout(() => {
+        if (explosion.parentNode) {
+            explosion.parentNode.removeChild(explosion);
+        }
+    }, 800);
+}
 
         function gameLoop() {
-            if (gameState.gameOver) return;
+    if (gameState.gameOver) return;
+    
+    // Atualizar efeitos visuais
+    updateBloodParticles();
+    updateZombieGlows();
+    
+    ctx.clearRect(0, 0, config.width, config.height);
+    
+    drawMap();
+    
+    // Lógica do mundo normal
+    if (!gameState.inAlienWorld) {
+        // Desenhar obstáculos
+        ctx.fillStyle = 'rgba(50, 50, 50, 1)';
+        gameState.obstacles.forEach(obstacle => {
+            ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
             
-            ctx.clearRect(0, 0, config.width, config.height);
-            
-            drawMap();
-            
-            ctx.fillStyle = 'rgba(50, 50, 50, 1)';
-            gameState.obstacles.forEach(obstacle => {
-                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-                
-                ctx.strokeStyle = '#000';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-            });
-            
-            gameState.items.forEach(item => {
-                let sprite;
-                switch (item.type) {
-                    case 'pistol': sprite = sprites.items.pistol; break;
-                    case 'shotgun': sprite = sprites.items.shotgun; break;
-                    case 'pistolAmmo': sprite = sprites.items.pistolAmmo; break;
-                    case 'shotgunAmmo': sprite = sprites.items.shotgunAmmo; break;
-                    case 'medkit': sprite = sprites.items.medkit; break;
-                    case 'grenade': sprite = sprites.items.grenade; break;
-                    case 'coin': sprite = sprites.items.coin; break;
-                    case 'laserRifle': sprite = sprites.items.laserRifle; break;
-                    case 'laserAmmo': 
-                        sprite = document.createElement('canvas');
-                        sprite.width = 30;
-                        sprite.height = 30;
-                        const ictx = sprite.getContext('2d');
-                        ictx.fillStyle = '#00ff00';
-                        ictx.beginPath();
-                        ictx.arc(15, 15, 15, 0, Math.PI * 2);
-                        ictx.fill();
-                        ictx.font = '20px Arial';
-                        ictx.textAlign = 'center';
-                        ictx.textBaseline = 'middle';
-                        ictx.fillStyle = '#fff';
-                        ictx.fillText('🔋', 15, 15);
-                        break;
-                }
-                
-                const floatY = Math.sin(Date.now() / 500) * 3;
-                
-                ctx.drawImage(
-                    sprite,
-                    item.x,
-                    item.y + floatY,
-                    item.width,
-                    item.height
-                );
-            });
-            
-            updateParticles();
-            drawParticles();
-            
-            for (let i = gameState.laserChargeEffects.length - 1; i >= 0; i--) {
-                const effect = gameState.laserChargeEffects[i];
-                
-                ctx.fillStyle = 'rgba(0, 255, 0, 0.7)';
-                ctx.beginPath();
-                ctx.arc(effect.x, effect.y, effect.size, 0, Math.PI * 2);
-                ctx.fill();
-                
-                effect.timer--;
-                if (effect.timer <= 0) {
-                    gameState.laserChargeEffects.splice(i, 1);
-                }
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+        });
+        
+        // Desenhar itens
+        gameState.items.forEach(item => {
+            let sprite;
+            switch (item.type) {
+                case 'pistol': sprite = sprites.items.pistol; break;
+                case 'shotgun': sprite = sprites.items.shotgun; break;
+                case 'pistolAmmo': sprite = sprites.items.pistolAmmo; break;
+                case 'shotgunAmmo': sprite = sprites.items.shotgunAmmo; break;
+                case 'medkit': sprite = sprites.items.medkit; break;
+                case 'grenade': sprite = sprites.items.grenade; break;
+                case 'coin': sprite = sprites.items.coin; break;
+                case 'laserRifle': sprite = sprites.items.laserRifle; break;
+                case 'laserAmmo': 
+                    sprite = document.createElement('canvas');
+                    sprite.width = 30;
+                    sprite.height = 30;
+                    const ictx = sprite.getContext('2d');
+                    ictx.fillStyle = '#00ff00';
+                    ictx.beginPath();
+                    ictx.arc(15, 15, 15, 0, Math.PI * 2);
+                    ictx.fill();
+                    ictx.font = '20px Arial';
+                    ictx.textAlign = 'center';
+                    ictx.textBaseline = 'middle';
+                    ictx.fillStyle = '#fff';
+                    ictx.fillText('🔋', 15, 15);
+                    break;
             }
             
-            for (let i = gameState.laserBeams.length - 1; i >= 0; i--) {
-                const laser = gameState.laserBeams[i];
+            const floatY = Math.sin(Date.now() / 500) * 3;
+            
+            ctx.drawImage(
+                sprite,
+                item.x,
+                item.y + floatY,
+                item.width,
+                item.height
+            );
+        });
+        
+        // Atualizar e desenhar zumbis
+        gameState.zombies.forEach(zombie => {
+            zombie.update();
+            zombie.draw();
+        });
+        
+        // Spawnar zumbis se necessário
+        if (gameState.isNight && gameState.zombiesSpawned < gameState.zombiesToSpawn && !gameState.bossAlive) {
+            spawnZombie();
+        }
+        
+        // Spawnar boss se necessário
+        if (gameState.isNight && gameState.day % 5 === 0 && !gameState.bossSpawned && gameState.zombiesSpawned >= Math.floor(gameState.zombiesToSpawn * 0.7)) {
+            spawnBoss();
+            gameState.bossSpawned = true;
+            gameState.bossAlive = true;
+        }
+        
+        // Verificar se deve spawnar portal
+        spawnPortal();
+        
+        // Desenhar portal se existir
+        if (gameState.portal) {
+            ctx.drawImage(
+                sprites.portal,
+                gameState.portal.x,
+                gameState.portal.y,
+                gameState.portal.width,
+                gameState.portal.height
+            );
+        }
+    } 
+    // Lógica do mundo alienígena
+    else {
+        // Atualizar alienígenas
+        gameState.aliens.forEach(alien => {
+            alien.update();
+            alien.draw();
+        });
+        
+        // Atualizar tempestades de areia
+        for (let i = gameState.sandstorms.length - 1; i >= 0; i--) {
+            const storm = gameState.sandstorms[i];
+            
+            // Verificar colisão com o jogador
+            const dx = gameState.player.x + gameState.player.width/2 - storm.x;
+            const dy = gameState.player.y + gameState.player.height/2 - storm.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < 50) {
+                gameState.player.takeDamage(storm.damage);
+            }
+            
+            storm.timer--;
+            if (storm.timer <= 0) {
+                gameState.sandstorms.splice(i, 1);
+            }
+        }
+        
+        // Spawnar alienígenas se necessário
+        if (gameState.aliensSpawned < gameState.aliensToSpawn && !gameState.alienBossAlive) {
+            spawnAliens();
+        }
+        
+        // Atualizar tempo da wave
+        if (!gameState.alienBossAlive) {
+            const timeLeft = Math.ceil((config.alienWaveDuration - gameState.gameTime) / 1000);
+            document.getElementById('timeLeft').textContent = `TEMPO: ${timeLeft}s`;
+            
+            if (gameState.gameTime >= config.alienWaveDuration) {
+                endAlienWave();
+            }
+        } else {
+            document.getElementById('timeLeft').style.display = 'none';
+            document.getElementById('bossMessage').style.display = 'block';
+        }
+    }
+    
+    // Efeitos visuais comuns a ambos os mundos
+    updateParticles();
+    drawParticles();
+    
+    // Efeitos de laser
+    for (let i = gameState.laserChargeEffects.length - 1; i >= 0; i--) {
+        const effect = gameState.laserChargeEffects[i];
+        
+        ctx.fillStyle = 'rgba(0, 255, 0, 0.7)';
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        effect.timer--;
+        if (effect.timer <= 0) {
+            gameState.laserChargeEffects.splice(i, 1);
+        }
+    }
+    
+    for (let i = gameState.laserBeams.length - 1; i >= 0; i--) {
+        const laser = gameState.laserBeams[i];
+        
+        const gradient = ctx.createLinearGradient(
+            laser.startX, laser.startY, 
+            laser.endX, laser.endY
+        );
+        gradient.addColorStop(0, 'rgba(0, 255, 0, 0.9)');
+        gradient.addColorStop(0.5, 'rgba(0, 255, 0, 0.7)');
+        gradient.addColorStop(1, 'rgba(0, 255, 0, 0.5)');
+        
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = laser.width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(laser.startX, laser.startY);
+        ctx.lineTo(laser.endX, laser.endY);
+        ctx.stroke();
+        
+        ctx.strokeStyle = 'rgba(0, 255, 0, 0.3)';
+        ctx.lineWidth = laser.width + 10;
+        ctx.beginPath();
+        ctx.moveTo(laser.startX, laser.startY);
+        ctx.lineTo(laser.endX, laser.endY);
+        ctx.stroke();
+        
+        // Aplicar dano continuamente enquanto o laser está ativo
+        gameState.zombies.forEach(zombie => {
+            const zombieCenterX = zombie.x + zombie.width / 2;
+            const zombieCenterY = zombie.y + zombie.height / 2;
+            
+            if (pointToLineDistance(zombieCenterX, zombieCenterY, laser.startX, laser.startY, laser.endX, laser.endY) < 60) {
+                zombie.takeDamage(250);
+            }
+        });
+        
+        gameState.aliens.forEach(alien => {
+            const alienCenterX = alien.x + alien.width / 2;
+            const alienCenterY = alien.y + alien.height / 2;
+            
+            if (pointToLineDistance(alienCenterX, alienCenterY, laser.startX, laser.startY, laser.endX, laser.endY) < 60) {
+                alien.takeDamage(250);
+            }
+        });
+        
+        laser.timer--;
+        if (laser.timer <= 0) {
+            gameState.laserBeams.splice(i, 1);
+        }
+    }
+    
+    // Atualizar e desenhar projéteis do boss
+    for (let i = gameState.bossProjectiles.length - 1; i >= 0; i--) {
+        const projectile = gameState.bossProjectiles[i];
+        projectile.update();
+        
+        ctx.fillStyle = 'rgba(255, 0, 255, 0.8)';
+        ctx.beginPath();
+        ctx.arc(projectile.x, projectile.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        
+        if (projectile.lifetime <= 0 ||
+            projectile.x < 0 || projectile.x > config.width ||
+            projectile.y < 0 || projectile.y > config.height) {
+            gameState.bossProjectiles.splice(i, 1);
+        }
+    }
+    
+    // Atualizar vômitos do boss com efeitos visuais baseados na dificuldade
+    for (let i = gameState.bossVomits.length - 1; i >= 0; i--) {
+        const vomit = gameState.bossVomits[i];
+        
+        // Aplicar efeito visual baseado na dificuldade
+        const difficulty = difficultySettings[gameState.difficulty];
+        if (difficulty.vomitVisibility === 'glowing') {
+            ctx.fillStyle = 'rgba(255, 0, 0, 0.8)';
+            ctx.beginPath();
+            ctx.arc(vomit.x, vomit.y, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Efeito de brilho
+            ctx.strokeStyle = 'rgba(255, 100, 100, 0.6)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(vomit.x, vomit.y, 20, 0, Math.PI * 2);
+            ctx.stroke();
+        } else if (difficulty.vomitVisibility === 'hard') {
+            ctx.fillStyle = 'rgba(255, 0, 0, 0.3)';
+            ctx.beginPath();
+            ctx.arc(vomit.x, vomit.y, 10, 0, Math.PI * 2);
+            ctx.fill();
+        } else {
+            // Normal
+            ctx.fillStyle = 'rgba(255, 0, 0, 0.6)';
+            ctx.beginPath();
+            ctx.arc(vomit.x, vomit.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        vomit.timer--;
+        if (vomit.timer <= 0) {
+            gameState.bossVomits.splice(i, 1);
+        }
+    }
+    
+    // Atualizar e desenhar granadas
+    for (let i = gameState.grenades.length - 1; i >= 0; i--) {
+        const grenade = gameState.grenades[i];
+        
+        const flashIntensity = grenade.flashTimer > 0 ? 
+            (grenade.flashTimer % 10 < 5 ? 1 : 0.5) : 1;
+        
+        ctx.fillStyle = `rgba(255, 0, 0, ${flashIntensity})`;
+        ctx.beginPath();
+        ctx.arc(grenade.x, grenade.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(255, 165, 0, ${flashIntensity})`;
+        ctx.beginPath();
+        ctx.arc(grenade.x, grenade.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        if (!grenade.exploded && !grenade.stuckZombie && !grenade.stuckAlien) {
+            for (const zombie of gameState.zombies) {
+                if (
+                    grenade.x > zombie.x && grenade.x < zombie.x + zombie.width &&
+                    grenade.y > zombie.y && grenade.y < zombie.y + zombie.height
+                ) {
+                    grenade.stuckZombie = zombie;
+                    grenade.exploded = true;
+                    grenade.flashTimer = 0;
+                    break;
+                }
+            }
+            for (const alien of gameState.aliens) {
+                if (
+                    grenade.x > alien.x && grenade.x < alien.x + alien.width &&
+                    grenade.y > alien.y && grenade.y < alien.y + alien.height
+                ) {
+                    grenade.stuckAlien = alien;
+                    grenade.exploded = true;
+                    grenade.flashTimer = 0;
+                    break;
+                }
+            }
+        }
+        
+        if (grenade.stuckZombie) {
+            grenade.x = grenade.stuckZombie.x + grenade.stuckZombie.width / 2;
+            grenade.y = grenade.stuckZombie.y + grenade.stuckZombie.height / 2;
+        }
+        
+        if (grenade.stuckAlien) {
+            grenade.x = grenade.stuckAlien.x + grenade.stuckAlien.width / 2;
+            grenade.y = grenade.stuckAlien.y + grenade.stuckAlien.height / 2;
+        }
+        
+        if (!grenade.exploded && !grenade.stuckZombie && !grenade.stuckAlien) {
+            grenade.x += grenade.vx;
+            grenade.y += grenade.vy;
+            grenade.distanceTraveled += Math.sqrt(grenade.vx * grenade.vx + grenade.vy * grenade.vy);
+            
+            if (grenade.distanceTraveled >= grenade.maxDistance) {
+                grenade.exploded = true;
+                grenade.flashTimer = 90;
+            }
+        } else if (grenade.exploded) {
+            grenade.flashTimer--;
+            
+            if (grenade.flashTimer <= 0) {
+                // Usar explosão aprimorada
+                createEnhancedExplosion(grenade.x, grenade.y);
                 
-                const gradient = ctx.createLinearGradient(
-                    laser.startX, laser.startY, 
-                    laser.endX, laser.endY
-                );
-                gradient.addColorStop(0, 'rgba(0, 255, 0, 0.9)');
-                gradient.addColorStop(0.5, 'rgba(0, 255, 0, 0.7)');
-                gradient.addColorStop(1, 'rgba(0, 255, 0, 0.5)');
-                
-                ctx.strokeStyle = gradient;
-                ctx.lineWidth = laser.width;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(laser.startX, laser.startY);
-                ctx.lineTo(laser.endX, laser.endY);
-                ctx.stroke();
-                
-                ctx.strokeStyle = 'rgba(0, 255, 0, 0.3)';
-                ctx.lineWidth = laser.width + 10;
-                ctx.beginPath();
-                ctx.moveTo(laser.startX, laser.startY);
-                ctx.lineTo(laser.endX, laser.endY);
-                ctx.stroke();
-                
-                // Aplicar dano continuamente enquanto o laser está ativo
+                // Aplicar dano
                 gameState.zombies.forEach(zombie => {
-                    const zombieCenterX = zombie.x + zombie.width / 2;
-                    const zombieCenterY = zombie.y + zombie.height / 2;
+                    const dx = zombie.x + zombie.width/2 - grenade.x;
+                    const dy = zombie.y + zombie.height/2 - grenade.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
                     
-                    if (pointToLineDistance(zombieCenterX, zombieCenterY, laser.startX, laser.startY, laser.endX, laser.endY) < 60) {
-                        zombie.takeDamage(250); // 250 de dano por frame
+                    if (distance < 500) {
+                        const damage = 300 * (1 - distance/250);
+                        zombie.takeDamage(damage);
                     }
                 });
                 
-                laser.timer--;
-                if (laser.timer <= 0) {
-                    gameState.laserBeams.splice(i, 1);
-                }
-            }
-            
-            for (let i = gameState.bossProjectiles.length - 1; i >= 0; i--) {
-                const projectile = gameState.bossProjectiles[i];
-                projectile.update();
-                
-                ctx.fillStyle = 'rgba(255, 0, 255, 0.8)';
-                ctx.beginPath();
-                ctx.arc(projectile.x, projectile.y, 10, 0, Math.PI * 2);
-                ctx.fill();
-                
-                if (projectile.lifetime <= 0 ||
-                    projectile.x < 0 || projectile.x > config.width ||
-                    projectile.y < 0 || projectile.y > config.height) {
-                    gameState.bossProjectiles.splice(i, 1);
-                }
-            }
-            
-            for (let i = gameState.bossVomits.length - 1; i >= 0; i--) {
-                const vomit = gameState.bossVomits[i];
-                
-                ctx.fillStyle = 'rgba(255, 0, 0, 0.6)';
-                ctx.beginPath();
-                ctx.arc(vomit.x, vomit.y, 5, 0, Math.PI * 2);
-                ctx.fill();
-                
-                vomit.timer--;
-                if (vomit.timer <= 0) {
-                    gameState.bossVomits.splice(i, 1);
-                }
-            }
-            
-            for (let i = gameState.sniperBullets.length - 1; i >= 0; i--) {
-                const bullet = gameState.sniperBullets[i];
-                bullet.update();
-                bullet.draw();
-                
-                if (bullet.lifetime <= 0 ||
-                    bullet.x < 0 || bullet.x > config.width ||
-                    bullet.y < 0 || bullet.y > config.height) {
-                    gameState.sniperBullets.splice(i, 1);
-                }
-            }
-            
-            for (let i = gameState.grenades.length - 1; i >= 0; i--) {
-                const grenade = gameState.grenades[i];
-                
-                const flashIntensity = grenade.flashTimer > 0 ? 
-                    (grenade.flashTimer % 10 < 5 ? 1 : 0.5) : 1;
-                
-                ctx.fillStyle = `rgba(255, 0, 0, ${flashIntensity})`;
-                ctx.beginPath();
-                ctx.arc(grenade.x, grenade.y, 8, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = `rgba(255, 165, 0, ${flashIntensity})`;
-                ctx.beginPath();
-                ctx.arc(grenade.x, grenade.y, 5, 0, Math.PI * 2);
-                ctx.fill();
-                
-                if (!grenade.exploded && !grenade.stuckZombie) {
-                    for (const zombie of gameState.zombies) {
-                        if (
-                            grenade.x > zombie.x && grenade.x < zombie.x + zombie.width &&
-                            grenade.y > zombie.y && grenade.y < zombie.y + zombie.height
-                        ) {
-                            grenade.stuckZombie = zombie;
-                            grenade.exploded = true;
-                            grenade.flashTimer = 0;
-                            break;
-                        }
-                    }
-                }
-                
-                if (grenade.stuckZombie) {
-                    grenade.x = grenade.stuckZombie.x + grenade.stuckZombie.width / 2;
-                    grenade.y = grenade.stuckZombie.y + grenade.stuckZombie.height / 2;
-                }
-                
-                if (!grenade.exploded && !grenade.stuckZombie) {
-                    grenade.x += grenade.vx;
-                    grenade.y += grenade.vy;
-                    grenade.distanceTraveled += Math.sqrt(grenade.vx * grenade.vx + grenade.vy * grenade.vy);
+                gameState.aliens.forEach(alien => {
+                    const dx = alien.x + alien.width/2 - grenade.x;
+                    const dy = alien.y + alien.height/2 - grenade.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
                     
-                    if (grenade.distanceTraveled >= grenade.maxDistance) {
-                        grenade.exploded = true;
-                        grenade.flashTimer = 90;
+                    if (distance < 500) {
+                        const damage = 300 * (1 - distance/250);
+                        alien.takeDamage(damage);
                     }
-                } else if (grenade.exploded) {
-                    grenade.flashTimer--;
-                    
-                    if (grenade.flashTimer <= 0) {
-                        gameState.explosions.push({
-                            x: grenade.x,
-                            y: grenade.y,
-                            radius: 0,
-                            maxRadius: 70,
-                            timer: 30
-                        });
-                        
-                        gameState.zombies.forEach(zombie => {
-                            const dx = zombie.x + zombie.width/2 - grenade.x;
-                            const dy = zombie.y + zombie.height/2 - grenade.y;
-                            const distance = Math.sqrt(dx * dx + dy * dy);
-                            
-                            if (distance < 500) {
-                                const damage = 300 * (1 - distance/250);
-                                zombie.takeDamage(damage);
-                            }
-                        });
-                        
-                        gameState.grenades.splice(i, 1);
-                    }
-                }
-            }
-            
-            for (let i = gameState.explosions.length - 1; i >= 0; i--) {
-                const explosion = gameState.explosions[i];
+                });
                 
-                const gradient = ctx.createRadialGradient(
-                    explosion.x, explosion.y, 0,
-                    explosion.x, explosion.y, explosion.radius
-                );
-                gradient.addColorStop(0, 'rgba(255, 100, 0, 0.8)');
-                gradient.addColorStop(1, 'rgba(255, 0, 0, 0)');
-                
-                ctx.fillStyle = gradient;
-                ctx.beginPath();
-                ctx.arc(explosion.x, explosion.y, explosion.radius, 0, Math.PI * 2);
-                ctx.fill();
-                
-                explosion.radius += explosion.maxRadius / 6;
-                explosion.timer--;
-                
-                if (explosion.timer <= 0) {
-                    gameState.explosions.splice(i, 1);
-                }
+                gameState.grenades.splice(i, 1);
             }
-            
-            for (let i = gameState.deathEffects.length - 1; i >= 0; i--) {
-                const effect = gameState.deathEffects[i];
-                
-                ctx.globalAlpha = effect.alpha;
-                ctx.fillStyle = effect.color;
-                
-                if (effect.type === 'blood') {
-                    for (let j = 0; j < effect.particles; j++) {
-                        const angle = (j / effect.particles) * Math.PI * 2;
-                        const distance = effect.radius * (effect.timer / effect.maxTimer);
-                        const x = effect.x + Math.cos(angle) * distance;
-                        const y = effect.y + Math.sin(angle) * distance;
-                        
-                        ctx.beginPath();
-                        ctx.arc(x, y, 3, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                } else if (effect.type === 'boss') {
-                    ctx.beginPath();
-                    ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
-                    ctx.fill();
-                    
-                    for (let j = 0; j < 8; j++) {
-                        const angle = (j / 8) * Math.PI * 2;
-                        const x = effect.x + Math.cos(angle) * effect.radius * 1.5;
-                        const y = effect.y + Math.sin(angle) * effect.radius * 1.5;
-                        
-                        ctx.beginPath();
-                        ctx.moveTo(effect.x, effect.y);
-                        ctx.lineTo(x, y);
-                        ctx.stroke();
-                    }
-                }
-                
-                ctx.globalAlpha = 1;
-                
-                effect.timer--;
-                if (effect.timer <= 0) {
-                    gameState.deathEffects.splice(i, 1);
-                }
-            }
-            
-            gameState.acidBullets.forEach((acid, index) => {
-                acid.update();
-                acid.draw();
-                
-                if (acid.lifetime <= 0) {
-                    gameState.acidBullets.splice(index, 1);
-                }
-            });
-            
-            gameState.player.update();
-            gameState.player.draw();
-            
-            gameState.zombies.forEach(zombie => {
-                zombie.update();
-                zombie.draw();
-            });
-            
-            if (gameState.isNight && gameState.zombiesSpawned < gameState.zombiesToSpawn && !gameState.bossAlive) {
-                spawnZombie();
-            }
-            
-            if (gameState.isNight && gameState.day % 5 === 0 && !gameState.bossSpawned && gameState.zombiesSpawned >= Math.floor(gameState.zombiesToSpawn * 0.7)) {
-                spawnBoss();
-                gameState.bossSpawned = true;
-                gameState.bossAlive = true;
-            }
-            
-            if (!gameState.isNight && gameState.zombies.length > 0) {
-                gameState.zombies = [];
-                gameState.zombiesSpawned = 0;
-                gameState.bossSpawned = false;
-                gameState.bossAlive = false;
-            }
-            
-            gameState.bullets.forEach((bullet, index) => {
-                bullet.update();
-                bullet.draw();
-                
-                if (
-                    bullet.lifetime <= 0 ||
-                    bullet.x < 0 || bullet.x > config.width ||
-                    bullet.y < 0 || bullet.y > config.height
-                ) {
-                    gameState.bullets.splice(index, 1);
-                }
-            });
-            
-            if (gameState.pistolCooldown > 0) {
-                gameState.pistolCooldown--;
-            }
-            if (gameState.shotgunCooldown > 0) {
-                gameState.shotgunCooldown--;
-            }
-            if (gameState.attackCooldown > 0) {
-                gameState.attackCooldown--;
-            }
-            if (gameState.laserRifleCooldown > 0) {
-                gameState.laserRifleCooldown--;
-            }
-            if (gameState.medkitCooldown > 0) {
-                gameState.medkitCooldown--;
-            }
-            if (gameState.grenadeCooldown > 0) {
-                gameState.grenadeCooldown--;
-            }
-            
-            document.getElementById('zombieCount').textContent = gameState.zombies.length;
-            document.getElementById('day').textContent = gameState.day;
-            document.getElementById('dayTime').textContent = gameState.isNight ? '🌙 NOITE' : '☀️ DIA';
-            document.getElementById('dayTime').style.color = gameState.isNight ? '#ff5555' : '#ffcc55';
-            
-            if (gameState.bossAlive) {
-                document.getElementById('timeLeft').style.display = 'none';
-                document.getElementById('bossMessage').style.display = 'block';
-            } else {
-                document.getElementById('timeLeft').style.display = 'block';
-                document.getElementById('bossMessage').style.display = 'none';
-                const timeLeft = gameState.isNight 
-                    ? Math.ceil((config.nightDuration - gameState.gameTime) / 1000)
-                    : Math.ceil((config.dayDuration - gameState.gameTime) / 1000);
-                document.getElementById('timeLeft').textContent = `TEMPO: ${timeLeft}s`;
-            }
-            
-            updateCooldownIndicators();
-            
-            requestAnimationFrame(gameLoop);
         }
+    }
+    
+    // Atualizar e desenhar jogador
+    gameState.player.update();
+    gameState.player.draw();
+    
+    // Atualizar e desenhar balas
+    gameState.bullets.forEach((bullet, index) => {
+        bullet.update();
+        bullet.draw();
+        
+        if (
+            bullet.lifetime <= 0 ||
+            bullet.x < 0 || bullet.x > config.width ||
+            bullet.y < 0 || bullet.y > config.height
+        ) {
+            gameState.bullets.splice(index, 1);
+        }
+    });
+    
+    // Atualizar cooldowns
+    if (gameState.pistolCooldown > 0) {
+        gameState.pistolCooldown--;
+    }
+    if (gameState.shotgunCooldown > 0) {
+        gameState.shotgunCooldown--;
+    }
+    if (gameState.attackCooldown > 0) {
+        gameState.attackCooldown--;
+    }
+    if (gameState.laserRifleCooldown > 0) {
+        gameState.laserRifleCooldown--;
+    }
+    if (gameState.medkitCooldown > 0) {
+        gameState.medkitCooldown--;
+    }
+    if (gameState.grenadeCooldown > 0) {
+        gameState.grenadeCooldown--;
+    }
+    
+    // Atualizar UI
+    document.getElementById('zombieCount').textContent = gameState.zombies.length + gameState.aliens.length;
+    document.getElementById('day').textContent = gameState.inAlienWorld ? gameState.alienWave : gameState.day;
+    
+    if (gameState.inAlienWorld) {
+        document.getElementById('dayTime').textContent = '👽 ONDA ' + gameState.alienWave;
+        document.getElementById('dayTime').style.color = '#ff55ff';
+    } else {
+        document.getElementById('dayTime').textContent = gameState.isNight ? '🌙 NOITE' : '☀️ DIA';
+        document.getElementById('dayTime').style.color = gameState.isNight ? '#ff5555' : '#ffcc55';
+    }
+    
+    if (gameState.bossAlive || gameState.alienBossAlive) {
+        document.getElementById('timeLeft').style.display = 'none';
+        document.getElementById('bossMessage').style.display = 'block';
+    } else {
+        document.getElementById('timeLeft').style.display = 'block';
+        document.getElementById('bossMessage').style.display = 'none';
+        if (!gameState.inAlienWorld) {
+            const timeLeft = gameState.isNight 
+                ? Math.ceil((config.nightDuration - gameState.gameTime) / 1000)
+                : Math.ceil((config.dayDuration - gameState.gameTime) / 1000);
+            document.getElementById('timeLeft').textContent = `TEMPO: ${timeLeft}s`;
+        }
+    }
+    
+    updateCooldownIndicators();
+    
+    requestAnimationFrame(gameLoop);
+}
 
         function updateCooldownIndicators() {
             document.querySelectorAll('.cooldown-indicator').forEach(el => el.remove());
@@ -2630,8 +4264,12 @@
                 roll -= weights[i];
             }
             
-            gameState.zombies.push(new Zombie(x, y, selectedType));
+            const newZombie = new Zombie(x, y, selectedType);
+            gameState.zombies.push(newZombie);
             gameState.zombiesSpawned++;
+            
+            // Adicionar efeito de brilho ao zumbi
+            createZombieGlow(newZombie, selectedType);
         }
 
         function spawnBoss() {
@@ -2645,9 +4283,13 @@
                 case 3: x = Math.random() * config.width; y = config.height + 80; break;
             }
             
-            gameState.zombies.push(new Zombie(x, y, 'boss'));
+            const newBoss = new Zombie(x, y, 'boss');
+            gameState.zombies.push(newBoss);
             gameState.zombiesSpawned++;
             gameState.zombiesToSpawn = Math.floor(gameState.zombiesToSpawn * 0.7);
+            
+            // Adicionar efeito de brilho ao boss
+            createZombieGlow(newBoss, 'boss');
         }
 
         function endNight() {
@@ -2797,6 +4439,7 @@
             document.getElementById('buyLuckPotion').disabled = gameState.activePotions.luck.active;
             document.getElementById('buyAmmoPotion').disabled = gameState.activePotions.infiniteAmmo.active;
             document.getElementById('buyCooldownPotion').disabled = gameState.activePotions.cooldown.active;
+            document.getElementById('buyStorage').disabled = gameState.coins < gameState.shopPrices.storage;
             
             document.getElementById('buyAmmo').disabled = gameState.coins < gameState.shopPrices.ammo;
             document.getElementById('buyShotgunAmmo').disabled = gameState.coins < gameState.shopPrices.shotgunAmmo;
@@ -3231,46 +4874,7 @@
         document.getElementById('bloodOverlay').style.background = 
             'radial-gradient(circle, rgba(255,0,0,0.7) 0%, rgba(255,0,0,0) 70%)';
 
-        const sprites = {
-            player: createPlayerSprite(),
-            zombies: {
-                normal: createZombieSprite('#8fbb6b'),
-                runner: createZombieSprite('#c78f6b'),
-                brute: createZombieSprite('#6b8fbb'),
-                crawler: createZombieSprite('#6b8f6b'),
-                toxic: createZombieSprite('#8fbb8f'),
-                tank: createZombieSprite('#ff8800'),
-                fast: createZombieSprite('#aa55ff'),
-                spitter: createZombieSprite('#55aaff'),
-                sniper: createSniperZombieSprite(),
-                boss: createBossSprite()
-            },
-            items: {
-                pistol: createItemSprite('🔫', '#ff5555'),
-                shotgun: createItemSprite('💥', '#ffaa00'),
-                pistolAmmo: createItemSprite('🔹', '#55aaff'),
-                shotgunAmmo: createItemSprite('🔸', '#ffaa55'),
-                medkit: createItemSprite('🩹', '#55ff55'),
-                grenade: createItemSprite('🧨', '#ff55ff'),
-                coin: createItemSprite('🪙', '#ffcc00'),
-                laserRifle: createItemSprite('🔋', '#00ff00'),
-                laserAmmo: null
-            },
-            weapons: {
-                pistol: createWeaponSprite('#777', '#ffcc55'),
-                shotgun: createShotgunSprite(),
-                knife: createKnifeSprite(),
-                laserRifle: createLaserRifleSprite(),
-                medkit: createMedkitSprite(),
-                grenade: createGrenadeSprite()
-            },
-            terrain: {
-                grass: createTerrainSprite('#3a5c3a'),
-                road: createTerrainSprite('#555555'),
-                water: createTerrainSprite('#3a5c8f'),
-                building: createTerrainSprite('#8f3a3a')
-            }
-        };
+        
 
         class Zombie {
             constructor(x, y, type = 'normal') {
@@ -3610,6 +5214,12 @@
             }
             
             createDeathEffect() {
+                // Adicionar efeitos visuais de morte
+                createBloodExplosion(this.x + this.width/2, this.y + this.height/2, 
+                                    this.type === 'boss' ? 200 : 100);
+                createBloodParticles(this.x + this.width/2, this.y + this.height/2, 
+                                   this.type === 'boss' ? 50 : 15);
+                
                 if (this.type === 'boss') {
                     gameState.deathEffects.push({
                         type: 'boss',
@@ -3791,6 +5401,12 @@
                 this.lifetime = type === 'pistol' ? 70 : 50;
                 this.type = type;
                 this.spread = type === 'pistol' ? 0 : Math.PI / 16;
+                
+                // Adicionar efeito visual de tiro
+                const endX = this.x + Math.cos(this.angle) * 50;
+                const endY = this.y + Math.sin(this.angle) * 50;
+                createBulletTrail(this.x, this.y, endX, endY, this.type);
+                createMuzzleFlash(this.x, this.y, this.angle, this.type);
             }
 
             update() {
@@ -3836,6 +5452,254 @@
                 ctx.stroke();
             }
         }
+
+        window.addEventListener('keydown', (e) => {
+            const player = gameState.player;
+            
+            switch (e.key) {
+                case 'w': 
+                    player.direction.y = -1; 
+                    player.isMoving = true;
+                    break;
+                case 's': 
+                    player.direction.y = 1; 
+                    player.isMoving = true;
+                    break;
+                case 'a': 
+                    player.direction.x = -1; 
+                    player.isMoving = true;
+                    break;
+                case 'd': 
+                    player.direction.x = 1; 
+                    player.isMoving = true;
+                    break;
+                case 'Shift': player.isRunning = true; break;
+                case '1': gameState.selectedSlot = 0; updateInventoryUI(); break;
+                case '2': gameState.selectedSlot = 1; updateInventoryUI(); break;
+                case '3': gameState.selectedSlot = 2; updateInventoryUI(); break;
+                case '4': gameState.selectedSlot = 3; updateInventoryUI(); break;
+                case '5': gameState.selectedSlot = 4; updateInventoryUI(); break;
+                case '6': gameState.selectedSlot = 5; updateInventoryUI(); break;
+                case 'e': 
+                    if (!gameState.isNight && !gameState.shopOpen) {
+                        openShop();
+                    } else if (gameState.shopOpen) {
+                        closeShop();
+                    }
+                    break;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const player = gameState.player;
+            
+            switch (e.key) {
+                case 'w': 
+                    if (player.direction.y === -1) player.direction.y = 0; 
+                    player.isMoving = player.direction.x !== 0 || player.direction.y !== 0;
+                    break;
+                case 's': 
+                    if (player.direction.y === 1) player.direction.y = 0; 
+                    player.isMoving = player.direction.x !== 0 || player.direction.y !== 0;
+                    break;
+                case 'a': 
+                    if (player.direction.x === -1) player.direction.x = 0; 
+                    player.isMoving = player.direction.x !== 0 || player.direction.y !== 0;
+                    break;
+                case 'd': 
+                    if (player.direction.x === 1) player.direction.x = 0; 
+                    player.isMoving = player.direction.x !== 0 || player.direction.y !== 0;
+                    break;
+                case 'Shift': player.isRunning = false; break;
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    
+    // Atualizar posição da mira
+    gameState.player.crosshairX = mouseX;
+    gameState.player.crosshairY = mouseY;
+});
+
+// Evento de clique - ATUALIZADO
+canvas.addEventListener('click', (e) => {
+    if (gameState.shopOpen || gameState.moonShopOpen) return;
+    
+    const weapon = gameState.inventory[gameState.selectedSlot];
+    const player = gameState.player;
+    
+    if (weapon.type === 'knife') {
+        player.meleeAttack();
+    } else if (weapon.type === 'pistol' && weapon.ammo > 0 && gameState.pistolCooldown <= 0) {
+        const barrelX = player.x + player.width / 2 + Math.cos(player.angle) * 35;
+        const barrelY = player.y + player.height / 2 + Math.sin(player.angle) * 35;
+        
+        gameState.bullets.push(new Bullet(
+            barrelX,
+            barrelY,
+            player.angle,
+            'pistol'
+        ));
+        
+        createMuzzleFlash(barrelX, barrelY, player.angle, 'pistol');
+        
+        if (!gameState.activePotions.infiniteAmmo.active) {
+            weapon.ammo--;
+            gameState.stats.ammoUsed++;
+        }
+        gameState.pistolCooldown = gameState.activePotions.cooldown.active ? 
+            gameState.potionCooldowns.pistol : gameState.baseCooldowns.pistol;
+        updateInventoryUI();
+    } else if (weapon.type === 'shotgun' && weapon.ammo > 0 && gameState.shotgunCooldown <= 0) {
+        const barrelX = player.x + player.width / 2 + Math.cos(player.angle) * 40;
+        const barrelY = player.y + player.height / 2 + Math.sin(player.angle) * 40;
+        
+        createShotgunEffect(barrelX, barrelY, player.angle);
+        
+        for (let i = 0; i < 5; i++) {
+            const spread = (i - 2) * Math.PI / 16;
+            gameState.bullets.push(new Bullet(
+                barrelX,
+                barrelY,
+                player.angle + spread,
+                'shotgun'
+            ));
+        }
+        
+        if (!gameState.activePotions.infiniteAmmo.active) {
+            weapon.ammo--;
+            gameState.stats.ammoUsed++;
+        }
+        gameState.shotgunCooldown = gameState.activePotions.cooldown.active ? 
+            gameState.potionCooldowns.shotgun : gameState.baseCooldowns.shotgun;
+        updateInventoryUI();
+    } else if (weapon.type === 'medkit') {
+        player.useMedkit();
+    } else if (weapon.type === 'grenade') {
+        player.throwGrenade(player.crosshairX, player.crosshairY);
+    } else if (weapon.type === 'laserRifle' && weapon.ammo > 0) {
+        if (player.startLaserRifleCharge()) {
+            weapon.ammo--;
+            gameState.stats.ammoUsed++;
+            updateInventoryUI();
+        }
+    }
+});
+
+// Evento de teclado - ATUALIZADO
+window.addEventListener('keydown', (e) => {
+    const player = gameState.player;
+    
+    switch (e.key) {
+        case 'w': 
+            player.direction.y = -1; 
+            player.isMoving = true;
+            break;
+        case 's': 
+            player.direction.y = 1; 
+            player.isMoving = true;
+            break;
+        case 'a': 
+            player.direction.x = -1; 
+            player.isMoving = true;
+            break;
+        case 'd': 
+            player.direction.x = 1; 
+            player.isMoving = true;
+            break;
+        case 'Shift': player.isRunning = true; break;
+        case '1': gameState.selectedSlot = 0; updateInventoryUI(); break;
+        case '2': gameState.selectedSlot = 1; updateInventoryUI(); break;
+        case '3': gameState.selectedSlot = 2; updateInventoryUI(); break;
+        case '4': gameState.selectedSlot = 3; updateInventoryUI(); break;
+        case '5': gameState.selectedSlot = 4; updateInventoryUI(); break;
+        case '6': gameState.selectedSlot = 5; updateInventoryUI(); break;
+        case 'e': 
+            if (gameState.inAlienWorld && !gameState.moonShopOpen) {
+                openMoonShop();
+            } else if (gameState.moonShopOpen) {
+                closeMoonShop();
+            } else if (!gameState.isNight && !gameState.shopOpen) {
+                openShop();
+            } else if (gameState.shopOpen) {
+                closeShop();
+            }
+            break;
+    }
+});
+
+        function normalizeAngle(angle) {
+            while (angle > Math.PI) angle -= Math.PI * 2;
+            while (angle < -Math.PI) angle += Math.PI * 2;
+            return angle;
+        }
+
+        document.getElementById('easyButton').addEventListener('click', () => {
+            gameState.difficulty = 'easy';
+            document.getElementById('startScreen').style.display = 'none';
+            initGame();
+        });
+
+        document.getElementById('normalButton').addEventListener('click', () => {
+            gameState.difficulty = 'normal';
+            document.getElementById('startScreen').style.display = 'none';
+            initGame();
+        });
+
+        document.getElementById('hardButton').addEventListener('click', () => {
+            gameState.difficulty = 'hard';
+            document.getElementById('startScreen').style.display = 'none';
+            initGame();
+        });
+
+        document.getElementById('restartButton').addEventListener('click', () => {
+            document.getElementById('gameOverScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'flex';
+        });
+
+        document.getElementById('buyAmmo').addEventListener('click', buyAmmo);
+        document.getElementById('buyShotgunAmmo').addEventListener('click', buyShotgunAmmo);
+        document.getElementById('buyHealth').addEventListener('click', buyHealth);
+        document.getElementById('buyDamage').addEventListener('click', buyDamage);
+        document.getElementById('buySpeed').addEventListener('click', buySpeed);
+        document.getElementById('buyMedkit').addEventListener('click', buyMedkit);
+        document.getElementById('buyGrenades').addEventListener('click', buyGrenades);
+        document.getElementById('buyStrengthPotion').addEventListener('click', buyStrengthPotion);
+        document.getElementById('buyLuckPotion').addEventListener('click', buyLuckPotion);
+        document.getElementById('buyAmmoPotion').addEventListener('click', buyAmmoPotion);
+        document.getElementById('buyCooldownPotion').addEventListener('click', buyCooldownPotion);
+        document.getElementById('closeShop').addEventListener('click', closeShop);
+        document.getElementById('buyMoonAmmo').addEventListener('click', buyMoonAmmo);
+        document.getElementById('buyMoonShotgunAmmo').addEventListener('click', buyMoonShotgunAmmo);
+        document.getElementById('buyMoonHealth').addEventListener('click', buyMoonHealth);
+        document.getElementById('buyMoonDamage').addEventListener('click', buyMoonDamage);
+        document.getElementById('buyMoonSpeed').addEventListener('click', buyMoonSpeed);
+        document.getElementById('buyMoonStorage').addEventListener('click', buyMoonStorage);
+        document.getElementById('buyMoonMedkit').addEventListener('click', buyMoonMedkit);
+        document.getElementById('buyMoonGrenades').addEventListener('click', buyMoonGrenades);
+        document.getElementById('buyMoonStrengthPotion').addEventListener('click', buyMoonStrengthPotion);
+        document.getElementById('buyMoonLuckPotion').addEventListener('click', buyMoonLuckPotion);
+        document.getElementById('buyMoonAmmoPotion').addEventListener('click', buyMoonAmmoPotion);
+        document.getElementById('buyMoonCooldownPotion').addEventListener('click', buyMoonCooldownPotion);
+        document.getElementById('closeMoonShop').addEventListener('click', closeMoonShop);
+
+// Listener para upgrade de armazenamento normal
+      document.getElementById('buyStorage').addEventListener('click', function() {
+           if (gameState.coins >= gameState.shopPrices.storage) {
+               gameState.player.increaseStorage();
+                gameState.coins -= gameState.shopPrices.storage;
+              gameState.stats.coinsSpent += gameState.shopPrices.storage;
+              gameState.shopPrices.storage = Math.floor(gameState.shopPrices.storage * 1.2);
+        updateCoinUI();
+        updateShopPricesUI();
+        updateShopButtons();
+    }
+});
+        document.getElementById('bloodOverlay').style.background = 
+            'radial-gradient(circle, rgba(255,0,0,0.7) 0%, rgba(255,0,0,0) 70%)';
     </script>
 </body>
 </html>
